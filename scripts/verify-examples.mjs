@@ -1,0 +1,10 @@
+import assert from "node:assert/strict";
+import {readFile,writeFile,mkdir} from "node:fs/promises";
+import ts from "typescript";
+const root=new URL("../",import.meta.url),destination=new URL(".cache/examples/usage.mjs",root);
+await mkdir(new URL(".cache/examples/",root),{recursive:true});
+const code=ts.transpileModule(await readFile(new URL("examples/usage.ts",root),"utf8"),{compilerOptions:{module:ts.ModuleKind.ESNext,target:ts.ScriptTarget.ES2022}}).outputText.replaceAll('"../src"','"../../dist/index.js"');
+await writeFile(destination,code);
+const {marsExample}=await import(destination.href);
+const example=marsExample();assert.equal(example.mars.lengthUnit,"m");assert.ok(example.solarAngularRadius.value>0);assert.ok(example.irradianceFactor<1);
+console.log("Mars example passed using local Quantia");

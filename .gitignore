@@ -1,0 +1,8 @@
+node_modules/
+dist/
+coverage/
+.cache/
+*.tgz
+*.tsbuildinfo
+docs/api/
+docs/api.json

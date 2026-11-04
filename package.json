@@ -1,0 +1,84 @@
+{
+    "name": "@spacexr/celestial-core",
+    "version": "0.1.0",
+    "private": true,
+    "type": "module",
+    "description": "Celestial catalogues, unit-safe elliptic geometry and approximate astronomical observations.",
+    "license": "Apache-2.0",
+    "author": "Guillaume Pelletier",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/pandaGaume/celestial-core.git"
+    },
+    "engines": {
+        "node": ">=20.11.0"
+    },
+    "sideEffects": false,
+    "files": [
+        "dist",
+        "src",
+        "examples",
+        "LICENSE",
+        "NOTICE",
+        "THIRD_PARTY_LICENSES",
+        "docs/GUIDE.md",
+        "docs/MODELS.md"
+    ],
+    "main": "./dist/index.js",
+    "types": "./dist/index.d.ts",
+    "exports": {
+        ".": {
+            "types": "./dist/index.d.ts",
+            "import": "./dist/index.js"
+        },
+        "./catalog": {
+            "types": "./dist/catalog.d.ts",
+            "import": "./dist/catalog.js"
+        },
+        "./mechanics": {
+            "types": "./dist/mechanics.d.ts",
+            "import": "./dist/mechanics.js"
+        },
+        "./observers": {
+            "types": "./dist/observers.d.ts",
+            "import": "./dist/observers.js"
+        },
+        "./stellar": {
+            "types": "./dist/stellar.d.ts",
+            "import": "./dist/stellar.js"
+        }
+    },
+    "scripts": {
+        "build": "tsup",
+        "typecheck": "tsc --noEmit",
+        "test": "vitest run",
+        "lint": "eslint \"src/**/*.ts\" \"tests/**/*.ts\" \"examples/**/*.ts\"",
+        "format": "prettier --check \"src/**/*.ts\" \"tests/**/*.ts\" \"*.{json,md,ts}\" \"docs/*.md\" \"examples/*.ts\"",
+        "format:fix": "prettier --write \"src/**/*.ts\" \"tests/**/*.ts\" \"*.{json,md,ts}\" \"docs/*.md\" \"examples/*.ts\"",
+        "check": "npm run format && npm run lint && npm run typecheck && npm test && npm run build && npm run docs:examples && npm run docs",
+        "pack:check": "npm pack --dry-run",
+        "prepublishOnly": "npm run check",
+        "docs": "typedoc --options typedoc.json",
+        "docs:json": "typedoc --options typedoc.json --json docs/api.json",
+        "docs:examples": "node scripts/verify-examples.mjs"
+    },
+    "devDependencies": {
+        "@types/node": "^22.0.0",
+        "@typescript-eslint/eslint-plugin": "^7.0.0",
+        "@typescript-eslint/parser": "^7.0.0",
+        "eslint": "^8.57.0",
+        "eslint-config-prettier": "^9.1.0",
+        "prettier": "^3.2.0",
+        "tsup": "^8.5.1",
+        "typescript": "^5.4.0",
+        "vitest": "4.1.11",
+        "typedoc": "^0.28.0"
+    },
+    "overrides": {
+        "vite": "8.3.1"
+    },
+    "dependencies": {
+        "quantia": "file:../quantia",
+        "@spacexr/geodesy": "0.4.0"
+    }
+}

@@ -1,0 +1,6 @@
+Celestial Core, Guillaume Pelletier.
+Derived from SpaceXR packages/dev/space, source commit bde5efeb33c8a861c820f3d33dd1f6d085831e10.
+Source: https://github.com/pandaGaume/SpaceXR
+The Earth observer calculations derive from SunCalc by Vladimir Agafonkin, under BSD-2-Clause.
+Quantia is referenced locally, not copied; its separate BUSL-1.1 license remains applicable to that dependency.
+Original modules and provider implementations are preserved as noncompiled archive text.

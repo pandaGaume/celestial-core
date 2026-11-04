@@ -1,0 +1,17 @@
+{
+    "$schema": "https://typedoc.org/schema.json",
+    "name": "Celestial Core API",
+    "entryPoints": ["src/index.ts", "src/catalog.ts", "src/mechanics.ts", "src/observers.ts", "src/stellar.ts"],
+    "out": "docs/api",
+    "readme": "README.md",
+    "projectDocuments": ["docs/GUIDE.md", "docs/MODELS.md"],
+    "excludePrivate": true,
+    "excludeProtected": true,
+    "validation": {
+        "notDocumented": true,
+        "notExported": true,
+        "invalidLink": true
+    },
+    "treatWarningsAsErrors": true,
+    "disableSources": true
+}

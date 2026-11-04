@@ -1,0 +1,86 @@
+{
+    "sourceCommit": "bde5efeb33c8a861c820f3d33dd1f6d085831e10",
+    "note": "Original source SHA-256 hashes. Archive text normalizes forbidden punctuation; no source repository file is changed.",
+    "files": [
+        {
+            "source": "src/index.ts",
+            "sha256": "cf4be9a761453c95243108a55d94fcef67b9136a4ceaefc12f8b2cc5ed3f80cf",
+            "archive": "archive/spacexr-space/src/index.ts.txt"
+        },
+        {
+            "source": "src/Mechanics/index.ts",
+            "sha256": "209395d5433315a169ed8d81c1be7b03f0c26db5aac25e751dbe775d2dfba54c",
+            "archive": "archive/spacexr-space/src/Mechanics/index.ts.txt"
+        },
+        {
+            "source": "src/Mechanics/space.celestialTracker.ts",
+            "sha256": "3f1df2aeab83ce18a8a454822c28d172416a8375082addbe0b1b816e3575cac3",
+            "archive": "archive/spacexr-space/src/Mechanics/space.celestialTracker.ts.txt"
+        },
+        {
+            "source": "src/Mechanics/space.ephemeris.ts",
+            "sha256": "17f178bdd1b7a80cb6a86b8c0fdca712fe35f1c01afa8c18f647d74c107f34d2",
+            "archive": "archive/spacexr-space/src/Mechanics/space.ephemeris.ts.txt"
+        },
+        {
+            "source": "src/Mechanics/space.kepler.ts",
+            "sha256": "1488f0e3686bda3fc681b60cd08e70b08e5261cd41ec5240f3e463d7e810850a",
+            "archive": "archive/spacexr-space/src/Mechanics/space.kepler.ts.txt"
+        },
+        {
+            "source": "src/space.axialTilt.ts",
+            "sha256": "4e1a0aa7919d59b765706dfc1f626aa57d476e57c2eba346736664eed0e19a2c",
+            "archive": "archive/spacexr-space/src/space.axialTilt.ts.txt"
+        },
+        {
+            "source": "src/space.bodies.ts",
+            "sha256": "3c15312401be06a80a4c06ef3b3516b70d9b7b7c9c305c2a1b3bc40dab588e68",
+            "archive": "archive/spacexr-space/src/space.bodies.ts.txt"
+        },
+        {
+            "source": "src/space.interfaces.ts",
+            "sha256": "e1d81921a99c17017266b1eddf00f3f4c15927e7a5a86cb1deae5a1cad99d35f",
+            "archive": "archive/spacexr-space/src/space.interfaces.ts.txt"
+        },
+        {
+            "source": "src/space.knownPlaces.moon.ts",
+            "sha256": "583f1f8a2ec7648038e88c89bc3bdf7459dce002e00b650fb8e05bc934a1afbe",
+            "archive": "archive/spacexr-space/src/space.knownPlaces.moon.ts.txt"
+        },
+        {
+            "source": "src/space.solarSystem.ts",
+            "sha256": "d7a1727c850a735449d1c0db0f8c46c3d018d10fc1c66e15ff1a3bd91aae87e8",
+            "archive": "archive/spacexr-space/src/space.solarSystem.ts.txt"
+        },
+        {
+            "source": "src/space.spectralClass.ts",
+            "sha256": "1d580332694c973c3ec2f841c6f1cbc0b38fa8a918e319b77e71ece014c04394",
+            "archive": "archive/spacexr-space/src/space.spectralClass.ts.txt"
+        },
+        {
+            "source": "src/space.starColor.ts",
+            "sha256": "8f9556bd4e4986d26a1605c5a8430b5b14444a2a69bd2057c2bb90ce5243fbd1",
+            "archive": "archive/spacexr-space/src/space.starColor.ts.txt"
+        },
+        {
+            "source": "src/vendors/index.ts",
+            "sha256": "04bfe07552828408d00955d02f2da68bc91f173b0efcb2c31b193f780027a5c2",
+            "archive": "archive/spacexr-space/src/vendors/index.ts.txt"
+        },
+        {
+            "source": "src/vendors/space.vendor.mars.ts",
+            "sha256": "efdea79a1dcb13f7abd72bdf39fc3be86205fda9b7984347603af7aaa7fb48cb",
+            "archive": "archive/spacexr-space/src/vendors/space.vendor.mars.ts.txt"
+        },
+        {
+            "source": "src/vendors/space.vendor.mercury.ts",
+            "sha256": "7348035ebd5de45878ed86eb253ff69a33d3d46aa21bbaf88dc8c7c6ae42a67f",
+            "archive": "archive/spacexr-space/src/vendors/space.vendor.mercury.ts.txt"
+        },
+        {
+            "source": "src/vendors/space.vendor.moon.ts",
+            "sha256": "dac8b1704a5dbeab903c1f96df653b6d2c6742b07feefec4110754cbcbec5123",
+            "archive": "archive/spacexr-space/src/vendors/space.vendor.moon.ts.txt"
+        }
+    ]
+}
