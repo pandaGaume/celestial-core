@@ -17,6 +17,8 @@ See the [usage guide](docs/GUIDE.md) and [scientific models](docs/MODELS.md). Ru
 
 ## Coordinates and units
 
+The catalogue exports `Mars2000`, the Mars 2000 reference ellipsoid with equatorial radius 3396190 metres and polar radius 3376200 metres. `SolarSystemBodies.Mars.ellipsoid` uses that same reference. It replaces the previous rounded inverse flattening of 169.89; orbital and rotation models are unchanged.
+
 Ephemeris positions are metres in the heliocentric mean ecliptic/equinox J2000 frame. Spin axes are dimensionless unit vectors. primeMeridianRadians is a wrapped radian angle. Orbital elements carry an explicit distance unit, reference plane and reference centre. Public observers expose scalar names with Radians or Metres suffixes and Quantia getters for physical values.
 
 Date input to an ephemeris is labelled as a UTC approximation. A JulianDate input requires its time scale explicitly. No UTC/TDB conversion is inferred. The supported geometric model interval is 1800-2050 unless extrapolation is explicitly allowed.

@@ -1,6 +1,7 @@
 import { Ellipsoid } from "@spacexr/geodesy";
 
 import { RotationModel } from "./rotation-model";
+import { Mars2000 } from "./reference-ellipsoids";
 import type { IRawCelestialBody, ICelestialBodyDescriptor, CelestialCatalogue } from "./types";
 import { Length, Acceleration } from "quantia";
 import { CelestialNodeType } from "./types";
@@ -107,7 +108,7 @@ const rawBodies: Record<string, IRawCelestialBody> = {
     Mars: {
         name: "Mars",
         celestialType: CelestialNodeType.PLANET,
-        ellipsoid: Ellipsoid.fromSemiMajorAxisAndInverseFlattening("Mars", 3396190, 169.89),
+        ellipsoid: Mars2000,
         meanRadiusKm: 3389.5,
         surfaceGravity: 3.721,
         orbit: {
