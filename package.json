@@ -80,7 +80,7 @@
         "access": "public"
     },
     "dependencies": {
-        "@spacexr/quantia": "0.1.0",
+        "@spacexr/quantia": "0.1.1",
         "@spacexr/geodesy": "0.4.0"
     }
 }
