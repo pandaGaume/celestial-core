@@ -1,7 +1,6 @@
 {
     "name": "@spacexr/celestial-core",
     "version": "0.1.0",
-    "private": true,
     "type": "module",
     "description": "Celestial catalogues, unit-safe elliptic geometry and approximate astronomical observations.",
     "license": "Apache-2.0",
@@ -81,7 +80,7 @@
         "access": "public"
     },
     "dependencies": {
-        "@spacexr/quantia": "file:../quantia",
+        "@spacexr/quantia": "0.1.1",
         "@spacexr/geodesy": "0.4.0"
     }
 }

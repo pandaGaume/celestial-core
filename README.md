@@ -13,9 +13,11 @@ The data of the Sun, the Earth, the Moon, Mars and the other bodies come from th
 
 The package says what the air of a body is made of. It holds no optical coefficient: no scattering cross section and no refractive index. How that air acts on light is computed by the atmosphere package, from the data declared here. This package does not depend on the atmosphere package and stays independent of rendering engines: it exposes plain data and functions that an application, or the atmosphere package, can read. One model serves every body: the star, illumination and atmosphere code contains no constant of one body in an equation, and selects no body by its name.
 
-## Local setup
+## Installation
 
-Keep celestial-core and quantia as sibling directories. Run npm ci and npm run build in ../quantia, then npm ci and npm run check here. Quantia is linked through file:../quantia. Ellipsoids use the exact npm dependency @spacexr/geodesy@0.4.0. The package is private while the local dependency is in use.
+    npm install @spacexr/celestial-core
+
+Quantities come from the npm dependency @spacexr/quantia@0.1.1 and ellipsoids from @spacexr/geodesy@0.4.0, both pinned to an exact version.
 
 ## API
 
@@ -36,4 +38,6 @@ Date input to an ephemeris is labelled as a UTC approximation. A JulianDate inpu
 
 ## Development
 
-npm run check formats, lints, checks types, runs tests, builds the package, executes examples and validates TypeDoc. npm run pack:check inspects package contents. Runtime dependencies are Quantia and geodesy; scientific reference tests run offline.
+Run npm ci, then npm run check: it formats, lints, checks types, runs tests, builds the package, executes examples and validates TypeDoc. npm run pack:check inspects package contents. Runtime dependencies are Quantia and geodesy; scientific reference tests run offline.
+
+A tag `vX.Y.Z` that matches the version of package.json runs the release workflow: it runs the checks, publishes the version on npm with provenance when it is not published yet, and creates the GitHub release. Npm trusted publishing must be configured for the package and this workflow.
