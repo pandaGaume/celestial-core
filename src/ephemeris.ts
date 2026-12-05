@@ -1,5 +1,6 @@
 import { Length, Quantity, Scalar } from "quantia";
-import type { RotationModel } from "./rotation-model";
+import { bodyFixedAxesFromOrientation, type IBodyFixedAxes } from "./body-frame";
+import type { IRotationOrientation, RotationModel } from "./rotation-model";
 import type { IVector3, IOrbitalElements, CelestialCatalogue, CelestialNodeType } from "./types";
 import { SolarSystemBodies } from "./solar-system";
 import { JulianDate, type JulianTimeScale } from "./time";
@@ -12,6 +13,13 @@ export interface IBodyEphemeris {
     /** Ecliptic J2000 position in metres relative to originName (Sun by default). */ position: IVector3;
     /** Dimensionless unit spin-axis vector in the same frame. */ spinAxis: IVector3;
     /** Prime meridian angle in radians, wrapped to 0..2*pi. */ primeMeridianRadians: number;
+    /**
+     * Whole orientation of the body: the unit axes of its body-fixed frame, in the same frame as position.
+     * Z is spinAxis, X crosses the equator at the prime meridian, Y is 90 degrees east of X.
+     * It comes from the same evaluation of the rotation model as spinAxis and primeMeridianRadians,
+     * periodic terms included.
+     */
+    bodyFixedAxes: IBodyFixedAxes;
     /** Numeric input Julian day. */ julianDate: number;
     /** Input scale; UTC is used as an approximation, never silently converted to TDB. */ timeScale: JulianTimeScale;
     /** True when a UTC day number substitutes for dynamical time in this approximate model. */ usedUtcApproximation: boolean;
@@ -100,24 +108,23 @@ function computeMoonGeocentric(d: number): IVector3 {
     return vector(dist * cb * Math.cos(lambda), dist * cb * Math.sin(lambda), dist * Math.sin(beta));
 }
 
-function computeTiltAxis(tilt: RotationModel, T: number): IVector3 {
-    const alpha = (tilt.alpha0 + tilt.alpha0DotT * T) * Scalar.DEG2RAD;
-    const delta = (tilt.delta0 + tilt.delta0DotT * T) * Scalar.DEG2RAD;
-    const xEq = Math.cos(delta) * Math.cos(alpha);
-    const yEq = Math.cos(delta) * Math.sin(alpha);
-    const zEq = Math.sin(delta);
-    const ce = Math.cos(J2000_OBLIQUITY_RAD);
-    const se = Math.sin(J2000_OBLIQUITY_RAD);
-    return vector(xEq, yEq * ce + zEq * se, -yEq * se + zEq * ce);
-}
-
-function computeRotationAngle(tilt: RotationModel, d: number): number {
-    return wrapAngle((tilt.W0 + tilt.Wdot * d) * Scalar.DEG2RAD);
-}
-
-function rotateParentEquatorialToEcliptic(pos: IVector3, tilt: RotationModel, T: number): IVector3 {
-    const alpha = (tilt.alpha0 + tilt.alpha0DotT * T) * Scalar.DEG2RAD;
-    const delta = (tilt.delta0 + tilt.delta0DotT * T) * Scalar.DEG2RAD;
+/**
+ * Rotate a position from the frame of a reference plane into ecliptic J2000.
+ * The frame has its Z axis on the pole of the plane and its X axis on the ascending node of the plane on the
+ * J2000 equator, at right ascension alpha + 90 degrees.
+ * @param pos - Components in the frame of the reference plane.
+ * @param poleRightAscensionDegrees - Right ascension of the pole, degrees, equatorial J2000.
+ * @param poleDeclinationDegrees - Declination of the pole, degrees, equatorial J2000.
+ */
+function rotatePoleFrameToEcliptic(
+    pos: IVector3,
+    poleRightAscensionDegrees: number,
+    poleDeclinationDegrees: number,
+): IVector3 {
+    if (!Number.isFinite(poleRightAscensionDegrees) || !Number.isFinite(poleDeclinationDegrees))
+        throw new RangeError("The pole of an orbit reference plane must be finite");
+    const alpha = poleRightAscensionDegrees * Scalar.DEG2RAD;
+    const delta = poleDeclinationDegrees * Scalar.DEG2RAD;
 
     const halfPi = Math.PI / 2;
     const c1 = Math.cos(halfPi - delta);
@@ -127,7 +134,7 @@ function rotateParentEquatorialToEcliptic(pos: IVector3, tilt: RotationModel, T:
     const ce = Math.cos(J2000_OBLIQUITY_RAD);
     const se = Math.sin(J2000_OBLIQUITY_RAD);
 
-    // Rx(pi/2 - delta) , tilts the parent equator up by (pi/2 - delta) around X.
+    // Rx(pi/2 - delta) , tilts the reference plane up by (pi/2 - delta) around X.
     const x1 = pos.x;
     const y1 = pos.y * c1 - pos.z * s1;
     const z1 = pos.y * s1 + pos.z * c1;
@@ -141,23 +148,34 @@ function rotateParentEquatorialToEcliptic(pos: IVector3, tilt: RotationModel, T:
     return vector(x2, y2 * ce + z2 * se, -y2 * se + z2 * ce);
 }
 
+/** First Julian day of the interval of the catalogue models, 1800-01-01 UTC. */
+const MODEL_START_JULIAN_DAY = JulianDate.fromUtcDate(new Date(Date.UTC(1800, 0, 1))).value;
+/** First Julian day after the interval of the catalogue models, 2051-01-01 UTC. */
+const MODEL_END_JULIAN_DAY = JulianDate.fromUtcDate(new Date(Date.UTC(2051, 0, 1))).value;
+
+/** Work shared by every body evaluated at one date and in one catalogue. */
+interface IEphemerisEvaluation {
+    /** Catalogue the evaluation reads. */
+    readonly catalogue: CelestialCatalogue;
+    /**
+     * State of one body, or undefined when the name is unknown, when the body has no resolved position
+     * or when it has no rotation model. A name asked twice returns the same object.
+     */
+    stateOf(name: string): IBodyEphemeris | undefined;
+}
+
 /**
- * Evaluate resolvable bodies in catalogue insertion order, with metres in all position vectors.
- * Uses linear JPL planet fits and coarse satellite theories, not integrated ephemerides.
- * Date inputs carry UTC and are an explicit dynamical-time approximation. Supply a TDB JulianDate
- * when available. Earth-centre states use a mass-weighted lunar offset from Earth-Moon-barycentre elements.
- * Bodies missing a position model or tilt are omitted, never assigned a fictitious zero position.
- * @throws RangeError for invalid dates, disallowed extrapolation or solver failure.
- * @throws TypeError for catalogue key/name mismatches or cyclic parent relationships.
+ * Prepare the evaluation of bodies at one date. Nothing is computed for a body until it is asked for,
+ * and nothing is computed twice: the position of a body serves every body that orbits it, its orientation
+ * serves its spin axis, its prime meridian, its body-fixed axes and the orbits counted from its equator,
+ * and the lunar series serves both the Earth and the Moon.
+ * @throws RangeError for invalid dates or disallowed extrapolation.
+ * @throws TypeError for an empty origin name.
  */
-export function computeSolarSystemEphemeris(
-    instant: Date | JulianDate,
-    options: IEphemerisOptions = {},
-): IBodyEphemeris[] {
+function createEphemerisEvaluation(instant: Date | JulianDate, options: IEphemerisOptions): IEphemerisEvaluation {
     const jd = instant instanceof JulianDate ? instant : JulianDate.fromUtcDate(instant);
-    const start = JulianDate.fromUtcDate(new Date(Date.UTC(1800, 0, 1))).value;
-    const end = JulianDate.fromUtcDate(new Date(Date.UTC(2051, 0, 1))).value;
-    if (!options.allowExtrapolation && (jd.value < start || jd.value >= end))
+    const extrapolated = jd.value < MODEL_START_JULIAN_DAY || jd.value >= MODEL_END_JULIAN_DAY;
+    if (!options.allowExtrapolation && extrapolated)
         throw new RangeError("Catalogue models are restricted to 1800-2050; request extrapolation explicitly");
     const catalogue = options.catalogue ?? SolarSystemBodies;
     const originName = options.originName ?? "Sun";
@@ -165,7 +183,22 @@ export function computeSolarSystemEphemeris(
     const d = jd.daysSinceJ2000,
         T = d / 36525;
     const positions = new Map<string, IVector3 | undefined>(),
-        visiting = new Set<string>();
+        visiting = new Set<string>(),
+        orientations = new Map<RotationModel, IRotationOrientation>(),
+        states = new Map<string, IBodyEphemeris | undefined>();
+    let lunarOffset: IVector3 | undefined;
+    function moonGeocentric(): IVector3 {
+        lunarOffset ??= computeMoonGeocentric(d);
+        return lunarOffset;
+    }
+    function orientationOf(rotation: RotationModel): IRotationOrientation {
+        let orientation = orientations.get(rotation);
+        if (!orientation) {
+            orientation = rotation.orientationAt(d);
+            orientations.set(rotation, orientation);
+        }
+        return orientation;
+    }
     function resolve(name: string): IVector3 | undefined {
         if (positions.has(name)) return positions.get(name);
         if (visiting.has(name)) throw new TypeError("Cyclic parent relationship: " + name);
@@ -186,11 +219,11 @@ export function computeSolarSystemEphemeris(
             if (body.orbit.referenceCentre === "earth-moon-barycentre") {
                 if (body.positionModel !== "earth-from-barycentre")
                     throw new TypeError("Barycentre elements require an explicit Earth-centre model");
-                const lunarOffset = computeMoonGeocentric(d);
+                const moon = moonGeocentric();
                 pos = vector(
-                    pos.x - LUNAR_MASS_FRACTION * lunarOffset.x,
-                    pos.y - LUNAR_MASS_FRACTION * lunarOffset.y,
-                    pos.z - LUNAR_MASS_FRACTION * lunarOffset.z,
+                    pos.x - LUNAR_MASS_FRACTION * moon.x,
+                    pos.y - LUNAR_MASS_FRACTION * moon.y,
+                    pos.z - LUNAR_MASS_FRACTION * moon.z,
                 );
             }
         } else if (body.parent) {
@@ -198,13 +231,24 @@ export function computeSolarSystemEphemeris(
             const parentPos = resolve(body.parent);
             if (parent && parentPos) {
                 let offset: IVector3 | undefined;
-                if (body.positionModel === "meeus-moon") offset = computeMoonGeocentric(d);
-                else if (body.orbit && body.orbit.referencePlane === "parent-equatorial" && parent.rotationModel)
-                    offset = rotateParentEquatorialToEcliptic(
+                if (body.positionModel === "meeus-moon") offset = moonGeocentric();
+                else if (body.orbit && body.orbit.referencePlane === "reference-pole") {
+                    if (!body.orbit.referencePole)
+                        throw new TypeError("A reference-pole orbit requires its referencePole: " + name);
+                    offset = rotatePoleFrameToEcliptic(
                         computeKeplerianPosition(body.orbit, T),
-                        parent.rotationModel,
-                        T,
+                        body.orbit.referencePole.rightAscension,
+                        body.orbit.referencePole.declination,
                     );
+                } else if (body.orbit && body.orbit.referencePlane === "parent-equatorial" && parent.rotationModel) {
+                    // The orbit is counted from the equator of the parent at the date.
+                    const equator = orientationOf(parent.rotationModel);
+                    offset = rotatePoleFrameToEcliptic(
+                        computeKeplerianPosition(body.orbit, T),
+                        equator.poleRightAscensionDegrees,
+                        equator.poleDeclinationDegrees,
+                    );
+                }
                 if (offset) pos = vector(parentPos.x + offset.x, parentPos.y + offset.y, parentPos.z + offset.z);
             }
         }
@@ -212,32 +256,93 @@ export function computeSolarSystemEphemeris(
         positions.set(name, pos);
         return pos;
     }
+    function stateOf(name: string): IBodyEphemeris | undefined {
+        if (states.has(name)) return states.get(name);
+        const position = resolve(name);
+        const body = Object.hasOwn(catalogue, name) ? catalogue[name] : undefined;
+        let state: IBodyEphemeris | undefined;
+        if (body && body.rotationModel && position) {
+            const orientation = orientationOf(body.rotationModel);
+            const bodyFixedAxes = bodyFixedAxesFromOrientation(orientation);
+            state = {
+                name,
+                celestialType: body.celestialType,
+                position,
+                spinAxis: vector(bodyFixedAxes.z.x, bodyFixedAxes.z.y, bodyFixedAxes.z.z),
+                primeMeridianRadians: wrapAngle(orientation.primeMeridianDegrees * Scalar.DEG2RAD),
+                bodyFixedAxes,
+                julianDate: jd.value,
+                timeScale: jd.timeScale,
+                usedUtcApproximation: jd.timeScale === "UTC",
+                extrapolated,
+                frame: originName === "Sun" ? "heliocentric-ecliptic-j2000" : "origin-centred-ecliptic-j2000",
+                originName,
+                lengthUnit: "m",
+            };
+        }
+        states.set(name, state);
+        return state;
+    }
+    return { catalogue, stateOf };
+}
+
+/**
+ * Evaluate resolvable bodies in catalogue insertion order, with metres in all position vectors.
+ * Uses linear JPL planet fits and coarse satellite theories, not integrated ephemerides.
+ * Date inputs carry UTC and are an explicit dynamical-time approximation. Supply a TDB JulianDate
+ * when available. Earth-centre states use a mass-weighted lunar offset from Earth-Moon-barycentre elements.
+ * Bodies missing a position model or tilt are omitted, never assigned a fictitious zero position.
+ * @throws RangeError for invalid dates, disallowed extrapolation or solver failure.
+ * @throws TypeError for catalogue key/name mismatches or cyclic parent relationships.
+ */
+export function computeSolarSystemEphemeris(
+    instant: Date | JulianDate,
+    options: IEphemerisOptions = {},
+): IBodyEphemeris[] {
+    const evaluation = createEphemerisEvaluation(instant, options);
     const result: IBodyEphemeris[] = [];
-    for (const [name, body] of Object.entries(catalogue)) {
-        const pos = resolve(name);
-        if (!body.rotationModel || !pos) continue;
-        result.push({
-            name,
-            celestialType: body.celestialType,
-            position: pos,
-            spinAxis: computeTiltAxis(body.rotationModel, T),
-            primeMeridianRadians: computeRotationAngle(body.rotationModel, d),
-            julianDate: jd.value,
-            timeScale: jd.timeScale,
-            usedUtcApproximation: jd.timeScale === "UTC",
-            extrapolated: jd.value < start || jd.value >= end,
-            frame: originName === "Sun" ? "heliocentric-ecliptic-j2000" : "origin-centred-ecliptic-j2000",
-            originName,
-            lengthUnit: "m",
-        });
+    for (const name of Object.keys(evaluation.catalogue)) {
+        const state = evaluation.stateOf(name);
+        if (state) result.push(state);
     }
     return result;
 }
-/** Evaluate one named body; an unknown or unresolved name returns undefined. */
+
+/**
+ * Evaluate a list of named bodies at one date: for each, its position relative to the coordinate origin
+ * (heliocentric by default, ecliptic J2000, metres) and its whole orientation (spin axis, prime meridian
+ * and body-fixed axes), from the same models as computeSolarSystemEphemeris.
+ * Only the bodies of the list and the bodies they orbit are evaluated, and each of them once: two moons
+ * of one planet share the position of the planet, the Earth and the Moon share the lunar series, and
+ * the rotation model of a body is evaluated once for its axis, its prime meridian, its axes and the
+ * orbits counted from its equator. Entries of the catalogue outside the list are not read, so an error
+ * in one of them is not reported.
+ * @param names - Catalogue names, in any order. A name may be repeated.
+ * @param instant - Date of evaluation; a Date is a UTC approximation of the dynamical date.
+ * @param options - Catalogue, origin and extrapolation controls.
+ * @returns One entry per name, in the order of names. An entry is undefined when the name is unknown,
+ * or when the body has no resolved position or no rotation model. A repeated name returns the same object.
+ * @throws RangeError for invalid dates, disallowed extrapolation or solver failure.
+ * @throws TypeError for catalogue key/name mismatches or cyclic parent relationships among the bodies read.
+ */
+export function computeBodiesEphemeris(
+    names: readonly string[],
+    instant: Date | JulianDate,
+    options: IEphemerisOptions = {},
+): (IBodyEphemeris | undefined)[] {
+    const evaluation = createEphemerisEvaluation(instant, options);
+    return names.map((name) => evaluation.stateOf(name));
+}
+
+/**
+ * Evaluate one named body; an unknown or unresolved name returns undefined.
+ * Only this body and the bodies it orbits are evaluated. For several bodies at one date,
+ * computeBodiesEphemeris shares the work between them.
+ */
 export function computeBodyEphemeris(
     name: string,
     instant: Date | JulianDate,
     options: IEphemerisOptions = {},
 ): IBodyEphemeris | undefined {
-    return computeSolarSystemEphemeris(instant, options).find((body) => body.name === name);
+    return createEphemerisEvaluation(instant, options).stateOf(name);
 }
