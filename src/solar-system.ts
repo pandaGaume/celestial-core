@@ -12,6 +12,9 @@ import { CelestialNodeType } from "./types";
 
 /**
  * Migrated source numbers; normalized exports below attach quantities and frame metadata.
+ * The orbits of the planets are Table 1 of the NASA JPL page "Approximate Positions of the Planets",
+ * https://ssd.jpl.nasa.gov/planets/approx_pos.html, valid from 1800 to 2050: checked value by value on
+ * 5 December 2026. The row of the Earth is that of the Earth-Moon barycentre.
  * The rotation models (pole, prime meridian and their periodic terms) are those of the NASA NAIF planetary
  * constants kernel pck00011.tpc of 27 December 2022,
  * https://naif.jpl.nasa.gov/pub/naif/generic_kernels/pck/pck00011.tpc.

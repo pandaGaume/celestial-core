@@ -68,8 +68,10 @@ describe("atmospheres declared with the bodies", () => {
         expect(second.base.getValue(Length.Units.m)).toBe(first.top!.getValue(Length.Units.m));
         expect(second.temperatureGradientKelvinPerMetre).toBe(0);
         expect(first.gases.map((component) => component.speciesId)).toEqual(["N2", "O2", "CO2", "Ar"]);
-        expect(first.gases.reduce((sum, component) => sum + component.moleFraction, 0)).toBeCloseTo(1, 12);
-        expect(MarsMeanAtmosphere.slices[0].gases[0]).toMatchObject({ speciesId: "CO2", moleFraction: 0.9532 });
+        // The fractions of the NASA Earth Fact Sheet do not add up to exactly 1, as the sheet says.
+        const total = first.gases.reduce((sum, component) => sum + component.moleFraction, 0);
+        expect(Math.abs(total - 1)).toBeLessThan(1e-4);
+        expect(MarsMeanAtmosphere.slices[0].gases[0]).toMatchObject({ speciesId: "CO2", moleFraction: 0.951 });
     });
     it("holds no optical coefficient and cannot be mutated", () => {
         for (const atmosphere of [EarthStandardAtmosphere, MarsMeanAtmosphere, AirlessAtmosphere]) {
@@ -167,12 +169,12 @@ describe("temperature, pressure and number density at an altitude", () => {
         // NASA Mars Fact Sheet: mean molecular weight 43.49, scale height 11.0 km.
         expect(Math.abs(molarMass.getValue(MolarMass.Units.gpmol) - 43.49)).toBeLessThan(0.01);
         const scaleHeight =
-            (PhysicalConstants.molarGas * 210) /
+            (PhysicalConstants.molarGas * 214) /
             (molarMass.getValue(MolarMass.Units.kgpmol) * mars.gravity.getValue(Acceleration.Units.mps2));
         expect(Math.abs(scaleHeight / 11000 - 1)).toBeLessThan(0.03);
         expect(profile.pressurePascalsAt(scaleHeight)! / 636).toBeCloseTo(Math.exp(-1), 12);
         expect(profile.slices[0].topMetres).toBe(Infinity);
-        expect(profile.temperatureKelvinAt(300000)).toBe(210);
+        expect(profile.temperatureKelvinAt(300000)).toBe(214);
         expect(profile.pressurePascalsAt(300000)).toBeGreaterThan(0);
         expect(profile.pressurePascalsAt(-1)).toBeUndefined();
     });

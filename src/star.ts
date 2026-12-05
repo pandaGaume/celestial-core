@@ -72,12 +72,15 @@ export function createStarDescriptor(values: IStarDescriptor): IStarDescriptor {
  * through the Stefan-Boltzmann law. The luminosity is stored in watts: it does not rely
  * on the solar-luminosity unit of Quantia, whose factor is an older value (3.846e26 W).
  * Source: Mamajek et al., "IAU 2015 Resolution B3 on Recommended Nominal Conversion Constants
- * for Selected Solar and Planetary Properties", arXiv:1510.07674.
+ * for Selected Solar and Planetary Properties", arXiv:1510.07674. The NASA Sun Fact Sheet,
+ * https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html, read on 5 December 2026, gives the
+ * same values: effective temperature 5772 K, volumetric mean radius 695700 km, luminosity
+ * 382.8e24 J/s, and the spectral type G2 V.
  */
 export const NominalSun: IStarDescriptor = createStarDescriptor({
     effectiveTemperature: new Temperature(5772, Temperature.Units.k),
     radius: new Length(695700, Length.Units.Km),
     luminosity: new Luminosity(3.828e26, Luminosity.Units.watt),
     spectralType: "G2V",
-    source: "IAU 2015 Resolution B3 nominal solar values, arXiv:1510.07674",
+    source: "IAU 2015 Resolution B3 nominal solar values, arXiv:1510.07674; the same values in the NASA Sun Fact Sheet",
 });

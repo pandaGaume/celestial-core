@@ -1,0 +1,351 @@
+{
+    "read": "2026-12-05",
+    "sources": {
+        "nssdcApolloSites": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_sites.html",
+        "iauGazetteer": "https://planetarynames.wr.usgs.gov"
+    },
+    "notes": [
+        "Latitude north positive and longitude east positive, in degrees.",
+        "nssdcApolloSites: Lunar Module positions, planetocentric, Mean Earth/Polar Axis frame of DE421.",
+        "iauGazetteer: centre coordinates of the IAU Gazetteer of Planetary Nomenclature, kept by the USGS; not a space agency source.",
+        "unsourced: catalogue places with no official name, hence no published coordinates."
+    ],
+    "places": {
+        "ApolloLandingSites": {
+            "Apollo11": {
+                "name": "Apollo 11 Lunar Module",
+                "latitude": 0.67416,
+                "longitude": 23.47314,
+                "source": "nssdcApolloSites"
+            },
+            "Apollo12": {
+                "name": "Apollo 12 Lunar Module",
+                "latitude": -3.0128,
+                "longitude": -23.4219,
+                "source": "nssdcApolloSites"
+            },
+            "Apollo14": {
+                "name": "Apollo 14 Lunar Module",
+                "latitude": -3.64589,
+                "longitude": -17.47194,
+                "source": "nssdcApolloSites"
+            },
+            "Apollo15": {
+                "name": "Apollo 15 Lunar Module",
+                "latitude": 26.13239,
+                "longitude": 3.6333,
+                "source": "nssdcApolloSites"
+            },
+            "Apollo16": {
+                "name": "Apollo 16 Lunar Module",
+                "latitude": -8.9734,
+                "longitude": 15.5011,
+                "source": "nssdcApolloSites"
+            },
+            "Apollo17": {
+                "name": "Apollo 17 Lunar Module",
+                "latitude": 20.1911,
+                "longitude": 30.7723,
+                "source": "nssdcApolloSites"
+            }
+        },
+        "Craters": {
+            "Tycho": {
+                "name": "Tycho",
+                "latitude": -43.3,
+                "longitude": -11.22,
+                "source": "iauGazetteer"
+            },
+            "Copernicus": {
+                "name": "Copernicus",
+                "latitude": 9.62,
+                "longitude": -20.08,
+                "source": "iauGazetteer"
+            },
+            "Aristarchus": {
+                "name": "Aristarchus",
+                "latitude": 23.73,
+                "longitude": -47.49,
+                "source": "iauGazetteer"
+            },
+            "Kepler": {
+                "name": "Kepler",
+                "latitude": 8.12,
+                "longitude": -38.01,
+                "source": "iauGazetteer"
+            },
+            "Plato": {
+                "name": "Plato",
+                "latitude": 51.62,
+                "longitude": -9.38,
+                "source": "iauGazetteer"
+            },
+            "Clavius": {
+                "name": "Clavius",
+                "latitude": -58.62,
+                "longitude": -14.73,
+                "source": "iauGazetteer"
+            },
+            "Grimaldi": {
+                "name": "Grimaldi",
+                "latitude": -5.38,
+                "longitude": -68.36,
+                "source": "iauGazetteer"
+            },
+            "Theophilus": {
+                "name": "Theophilus",
+                "latitude": -11.45,
+                "longitude": 26.28,
+                "source": "iauGazetteer"
+            },
+            "Eratosthenes": {
+                "name": "Eratosthenes",
+                "latitude": 14.47,
+                "longitude": -11.32,
+                "source": "iauGazetteer"
+            },
+            "Archimedes": {
+                "name": "Archimedes",
+                "latitude": 29.72,
+                "longitude": -3.99,
+                "source": "iauGazetteer"
+            },
+            "Ptolemaeus": {
+                "name": "Ptolemaeus",
+                "latitude": -9.16,
+                "longitude": -1.84,
+                "source": "iauGazetteer"
+            },
+            "Alphonsus": {
+                "name": "Alphonsus",
+                "latitude": -13.39,
+                "longitude": -2.85,
+                "source": "iauGazetteer"
+            },
+            "Arzachel": {
+                "name": "Arzachel",
+                "latitude": -18.26,
+                "longitude": -1.93,
+                "source": "iauGazetteer"
+            },
+            "Langrenus": {
+                "name": "Langrenus",
+                "latitude": -8.86,
+                "longitude": 61.04,
+                "source": "iauGazetteer"
+            },
+            "Petavius": {
+                "name": "Petavius",
+                "latitude": -25.39,
+                "longitude": 60.78,
+                "source": "iauGazetteer"
+            }
+        },
+        "Maria": {
+            "MareTranquillitatis": {
+                "name": "Mare Tranquillitatis",
+                "latitude": 8.35,
+                "longitude": 30.83,
+                "source": "iauGazetteer"
+            },
+            "MareSereniatis": {
+                "name": "Mare Serenitatis",
+                "latitude": 27.29,
+                "longitude": 18.36,
+                "source": "iauGazetteer"
+            },
+            "MareImbrium": {
+                "name": "Mare Imbrium",
+                "latitude": 34.72,
+                "longitude": -14.91,
+                "source": "iauGazetteer"
+            },
+            "MareCrisium": {
+                "name": "Mare Crisium",
+                "latitude": 16.18,
+                "longitude": 59.1,
+                "source": "iauGazetteer"
+            },
+            "MareFecunditatis": {
+                "name": "Mare Fecunditatis",
+                "latitude": -7.83,
+                "longitude": 53.67,
+                "source": "iauGazetteer"
+            },
+            "MareNectaris": {
+                "name": "Mare Nectaris",
+                "latitude": -15.19,
+                "longitude": 34.6,
+                "source": "iauGazetteer"
+            },
+            "MareHumorum": {
+                "name": "Mare Humorum",
+                "latitude": -24.48,
+                "longitude": -38.57,
+                "source": "iauGazetteer"
+            },
+            "MareNubium": {
+                "name": "Mare Nubium",
+                "latitude": -20.59,
+                "longitude": -17.29,
+                "source": "iauGazetteer"
+            },
+            "OceanusProcellarum": {
+                "name": "Oceanus Procellarum",
+                "latitude": 20.67,
+                "longitude": -56.68,
+                "source": "iauGazetteer"
+            },
+            "MareFrigoris": {
+                "name": "Mare Frigoris",
+                "latitude": 57.59,
+                "longitude": -0.01,
+                "source": "iauGazetteer"
+            },
+            "MareMarginis": {
+                "name": "Mare Marginis",
+                "latitude": 12.7,
+                "longitude": 86.52,
+                "source": "iauGazetteer"
+            },
+            "MareVaporum": {
+                "name": "Mare Vaporum",
+                "latitude": 13.2,
+                "longitude": 4.09,
+                "source": "iauGazetteer"
+            }
+        },
+        "Mountains": {
+            "MontesApenninus": {
+                "name": "Montes Apenninus",
+                "latitude": 19.87,
+                "longitude": 0.03,
+                "source": "iauGazetteer"
+            },
+            "MontesAlpes": {
+                "name": "Montes Alpes",
+                "latitude": 48.36,
+                "longitude": -0.58,
+                "source": "iauGazetteer"
+            },
+            "MontesCaucasus": {
+                "name": "Montes Caucasus",
+                "latitude": 37.52,
+                "longitude": 9.93,
+                "source": "iauGazetteer"
+            },
+            "MontesJura": {
+                "name": "Montes Jura",
+                "latitude": 47.49,
+                "longitude": -36.11,
+                "source": "iauGazetteer"
+            },
+            "MontesCarpatus": {
+                "name": "Montes Carpatus",
+                "latitude": 14.57,
+                "longitude": -23.62,
+                "source": "iauGazetteer"
+            },
+            "MonsPiton": {
+                "name": "Mons Piton",
+                "latitude": 40.72,
+                "longitude": -0.92,
+                "source": "iauGazetteer"
+            },
+            "MonsHuygens": {
+                "name": "Mons Huygens",
+                "latitude": 19.92,
+                "longitude": -2.86,
+                "source": "iauGazetteer"
+            },
+            "MonsHadley": {
+                "name": "Mons Hadley",
+                "latitude": 26.69,
+                "longitude": 4.12,
+                "source": "iauGazetteer"
+            },
+            "MonsBradley": {
+                "name": "Mons Bradley",
+                "latitude": 21.73,
+                "longitude": 0.38,
+                "source": "iauGazetteer"
+            },
+            "MontesRook": {
+                "name": "Montes Rook",
+                "latitude": -19.49,
+                "longitude": -94.95,
+                "source": "iauGazetteer"
+            }
+        },
+        "RillesAndValleys": {
+            "RimaHadley": {
+                "name": "Rima Hadley",
+                "latitude": 25.72,
+                "longitude": 3.15,
+                "source": "iauGazetteer"
+            },
+            "VallisSnelius": {
+                "name": "Vallis Snellius",
+                "latitude": -30.93,
+                "longitude": 57.84,
+                "source": "iauGazetteer"
+            },
+            "VallisAlpina": {
+                "name": "Vallis Alpes",
+                "latitude": 49.21,
+                "longitude": 3.63,
+                "source": "iauGazetteer"
+            },
+            "VallisSchroteri": {
+                "name": "Vallis Schröteri",
+                "latitude": 26.16,
+                "longitude": -51.58,
+                "source": "iauGazetteer"
+            },
+            "RimaAriadaeus": {
+                "name": "Rima Ariadaeus",
+                "latitude": 6.48,
+                "longitude": 13.44,
+                "source": "iauGazetteer"
+            },
+            "RimaHyginus": {
+                "name": "Rima Hyginus",
+                "latitude": 7.62,
+                "longitude": 6.77,
+                "source": "iauGazetteer"
+            }
+        },
+        "ExplorationCandidates": {
+            "ShackletonCrater": {
+                "name": "Shackleton",
+                "latitude": -89.67,
+                "longitude": 129.78,
+                "source": "iauGazetteer"
+            },
+            "MalabertCrater": {
+                "name": "Malapert",
+                "latitude": -85,
+                "longitude": 11.4,
+                "source": "iauGazetteer"
+            },
+            "ReinerGamma": {
+                "name": "Reiner Gamma",
+                "latitude": 7.39,
+                "longitude": -58.96,
+                "source": "iauGazetteer"
+            },
+            "InaCaldera": {
+                "name": "Ina",
+                "latitude": 18.66,
+                "longitude": 5.3,
+                "source": "iauGazetteer"
+            }
+        }
+    },
+    "unsourced": {
+        "ExplorationCandidates": [
+            "AristarPlateau",
+            "GruithuisenDomes"
+        ]
+    }
+}
