@@ -30,12 +30,24 @@ import { CelestialNodeType } from "./types";
  *   positions of the NASA Horizons system between 1950 and 2026, and the precession is left out where those
  *   positions do not settle it;
  * - any value of the row that Horizons contradicts is replaced by a value of the kernel, and the comment says so.
+ *
+ * The radii were read on 5 December 2026; the comment above each ellipsoid gives the values of the sources.
+ * The ellipsoid is the shape BODYnnn_RADII of the kernel that gives the rotation when that shape is a sphere or
+ * has two equal equatorial radii. When the kernel gives three different radii, which an ellipsoid of revolution
+ * cannot hold, the ellipsoid is a sphere of the mean radius. The Earth keeps WGS84.
+ * The mean radius is the volumetric mean radius of the NASA fact sheets,
+ * https://nssdc.gsfc.nasa.gov/planetary/factsheet/, for the Sun and the planets, and the mean radius of the
+ * NASA JPL table "Planetary Satellite Physical Parameters", https://ssd.jpl.nasa.gov/sats/phys_par/, for the
+ * moons; that table takes it from the 2015 report of the IAU working group, like pck00011.tpc.
+ * Ceres and Vesta have no rotation model, so no kernel: their sphere has half the diameter given by the NASA JPL
+ * Small-Body Database, https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html.
  */
 const rawBodies: Record<string, IRawCelestialBody> = {
     Sun: {
         name: "Sun",
         celestialType: CelestialNodeType.STAR,
-        ellipsoid: Ellipsoid.fromSemiMajorAxisAndInverseFlattening("Sun", 695700000, Infinity),
+        // Sphere BODY10_RADII of pck00011.tpc, 695700 km, the volumetric mean radius of the NASA Sun Fact Sheet.
+        ellipsoid: Ellipsoid.sphere("Sun", 695700000),
         meanRadiusKm: 695700,
         surfaceGravity: 274,
         rotationModel: new RotationModel({ alpha0: 286.13, delta0: 63.87, W0: 84.176, Wdot: 14.1844 }),
@@ -44,7 +56,9 @@ const rawBodies: Record<string, IRawCelestialBody> = {
     Mercury: {
         name: "Mercury",
         celestialType: CelestialNodeType.PLANET,
-        ellipsoid: Ellipsoid.fromSemiMajorAxisAndInverseFlattening("Mercury", 2439700, Infinity),
+        // Ellipsoid BODY199_RADII of pck00011.tpc: 2440.53 km equatorial, 2438.26 km polar
+        // (2440.5 and 2438.3 km in the NASA Mercury Fact Sheet). Mean radius: volumetric mean radius of the fact sheet.
+        ellipsoid: Ellipsoid.fromAxes("Mercury", 2440530, 2438260),
         meanRadiusKm: 2439.7,
         surfaceGravity: 3.7,
         orbit: {
@@ -74,7 +88,8 @@ const rawBodies: Record<string, IRawCelestialBody> = {
     Venus: {
         name: "Venus",
         celestialType: CelestialNodeType.PLANET,
-        ellipsoid: Ellipsoid.fromSemiMajorAxisAndInverseFlattening("Venus", 6051800, Infinity),
+        // Sphere BODY299_RADII of pck00011.tpc, 6051.8 km, the volumetric mean radius of the NASA Venus Fact Sheet.
+        ellipsoid: Ellipsoid.sphere("Venus", 6051800),
         meanRadiusKm: 6051.8,
         surfaceGravity: 8.87,
         orbit: {
@@ -96,6 +111,9 @@ const rawBodies: Record<string, IRawCelestialBody> = {
     Earth: {
         name: "Earth",
         celestialType: CelestialNodeType.PLANET,
+        // WGS84, whose radii the NASA Earth Fact Sheet gives: 6378.137 km equatorial, 6356.752 km polar.
+        // pck00011.tpc gives the IAU values 6378.1366 and 6356.7519 km instead.
+        // Mean radius: volumetric mean radius of the fact sheet.
         ellipsoid: Ellipsoid.WGS84,
         meanRadiusKm: 6371,
         surfaceGravity: 9.807,
@@ -126,7 +144,9 @@ const rawBodies: Record<string, IRawCelestialBody> = {
     Moon: {
         name: "Moon",
         celestialType: CelestialNodeType.MOON,
-        ellipsoid: Ellipsoid.fromSemiMajorAxisAndInverseFlattening("Moon", 1738100, Infinity),
+        // Sphere BODY301_RADII of pck00011.tpc, 1737.4 km, the mean radius of the JPL satellite physical parameters.
+        // The NASA Moon Fact Sheet gives the same mean radius, and 1738.1 km equatorial, 1736.0 km polar.
+        ellipsoid: Ellipsoid.sphere("Moon", 1737400),
         meanRadiusKm: 1737.4,
         surfaceGravity: 1.622,
         parent: "Earth",
@@ -144,6 +164,8 @@ const rawBodies: Record<string, IRawCelestialBody> = {
     Mars: {
         name: "Mars",
         celestialType: CelestialNodeType.PLANET,
+        // Ellipsoid Mars2000, BODY499_RADII of pck00010.tpc.
+        // Mean radius: volumetric mean radius of the NASA Mars Fact Sheet.
         ellipsoid: Mars2000,
         meanRadiusKm: 3389.5,
         surfaceGravity: 3.721,
@@ -182,8 +204,10 @@ const rawBodies: Record<string, IRawCelestialBody> = {
     Phobos: {
         name: "Phobos",
         celestialType: CelestialNodeType.MOON,
-        ellipsoid: Ellipsoid.fromSemiMajorAxisAndInverseFlattening("Phobos", 11100, Infinity),
-        meanRadiusKm: 11.1,
+        // Three radii in pck00010.tpc, 13.0, 11.4 and 9.1 km: an ellipsoid of revolution cannot hold them.
+        // The ellipsoid is a sphere of the mean radius of the JPL satellite physical parameters.
+        ellipsoid: Ellipsoid.sphere("Phobos", 11080),
+        meanRadiusKm: 11.08,
         surfaceGravity: 0.0057,
         parent: "Mars",
         // JPL mean elements, row Phobos: ephemeris MAR099, Laplace plane, pole R.A. 317.7, Dec. 52.9, P 0.3187 d.
@@ -214,7 +238,9 @@ const rawBodies: Record<string, IRawCelestialBody> = {
     Deimos: {
         name: "Deimos",
         celestialType: CelestialNodeType.MOON,
-        ellipsoid: Ellipsoid.fromSemiMajorAxisAndInverseFlattening("Deimos", 6200, Infinity),
+        // Three radii in pck00010.tpc, 7.8, 6.0 and 5.1 km: an ellipsoid of revolution cannot hold them.
+        // The ellipsoid is a sphere of the mean radius of the JPL satellite physical parameters.
+        ellipsoid: Ellipsoid.sphere("Deimos", 6200),
         meanRadiusKm: 6.2,
         surfaceGravity: 0.003,
         parent: "Mars",
@@ -243,7 +269,9 @@ const rawBodies: Record<string, IRawCelestialBody> = {
     Jupiter: {
         name: "Jupiter",
         celestialType: CelestialNodeType.PLANET,
-        ellipsoid: Ellipsoid.fromSemiMajorAxisAndInverseFlattening("Jupiter", 71492000, 15.4144),
+        // Ellipsoid BODY599_RADII of pck00011.tpc at the 1 bar level: 71492 km equatorial, 66854 km polar,
+        // as in the NASA Jupiter Fact Sheet. Mean radius: volumetric mean radius of the fact sheet.
+        ellipsoid: Ellipsoid.fromAxes("Jupiter", 71492000, 66854000),
         meanRadiusKm: 69911,
         surfaceGravity: 24.79,
         orbit: {
@@ -273,8 +301,10 @@ const rawBodies: Record<string, IRawCelestialBody> = {
     Io: {
         name: "Io",
         celestialType: CelestialNodeType.MOON,
-        ellipsoid: Ellipsoid.fromSemiMajorAxisAndInverseFlattening("Io", 1821600, Infinity),
-        meanRadiusKm: 1821.6,
+        // Three radii in pck00011.tpc, 1829.4, 1819.4 and 1815.7 km: an ellipsoid of revolution cannot hold them.
+        // The ellipsoid is a sphere of the mean radius of the JPL satellite physical parameters.
+        ellipsoid: Ellipsoid.sphere("Io", 1821490),
+        meanRadiusKm: 1821.49,
         surfaceGravity: 1.796,
         parent: "Jupiter",
         // JPL mean elements, row Io: ephemeris JUP365, Laplace plane, pole R.A. 268.1, Dec. 64.5, P 1.762732 d
@@ -300,7 +330,9 @@ const rawBodies: Record<string, IRawCelestialBody> = {
     Europa: {
         name: "Europa",
         celestialType: CelestialNodeType.MOON,
-        ellipsoid: Ellipsoid.fromSemiMajorAxisAndInverseFlattening("Europa", 1560800, Infinity),
+        // Three radii in pck00011.tpc, 1562.6, 1560.3 and 1559.5 km: an ellipsoid of revolution cannot hold them.
+        // The ellipsoid is a sphere of the mean radius of the JPL satellite physical parameters.
+        ellipsoid: Ellipsoid.sphere("Europa", 1560800),
         meanRadiusKm: 1560.8,
         surfaceGravity: 1.314,
         parent: "Jupiter",
@@ -327,8 +359,9 @@ const rawBodies: Record<string, IRawCelestialBody> = {
     Ganymede: {
         name: "Ganymede",
         celestialType: CelestialNodeType.MOON,
-        ellipsoid: Ellipsoid.fromSemiMajorAxisAndInverseFlattening("Ganymede", 2634100, Infinity),
-        meanRadiusKm: 2634.1,
+        // Sphere BODY503_RADII of pck00011.tpc, 2631.2 km, the mean radius of the JPL satellite physical parameters.
+        ellipsoid: Ellipsoid.sphere("Ganymede", 2631200),
+        meanRadiusKm: 2631.2,
         surfaceGravity: 1.428,
         parent: "Jupiter",
         // JPL mean elements, row Ganymede: ephemeris JUP365, Laplace plane, pole R.A. 268.2, Dec. 64.6,
@@ -354,7 +387,8 @@ const rawBodies: Record<string, IRawCelestialBody> = {
     Callisto: {
         name: "Callisto",
         celestialType: CelestialNodeType.MOON,
-        ellipsoid: Ellipsoid.fromSemiMajorAxisAndInverseFlattening("Callisto", 2410300, Infinity),
+        // Sphere BODY504_RADII of pck00011.tpc, 2410.3 km, the mean radius of the JPL satellite physical parameters.
+        ellipsoid: Ellipsoid.sphere("Callisto", 2410300),
         meanRadiusKm: 2410.3,
         surfaceGravity: 1.235,
         parent: "Jupiter",
@@ -381,7 +415,9 @@ const rawBodies: Record<string, IRawCelestialBody> = {
     Saturn: {
         name: "Saturn",
         celestialType: CelestialNodeType.PLANET,
-        ellipsoid: Ellipsoid.fromSemiMajorAxisAndInverseFlattening("Saturn", 60268000, 10.208),
+        // Ellipsoid BODY699_RADII of pck00011.tpc at the 1 bar level: 60268 km equatorial, 54364 km polar,
+        // as in the NASA Saturn Fact Sheet. Mean radius: volumetric mean radius of the fact sheet.
+        ellipsoid: Ellipsoid.fromAxes("Saturn", 60268000, 54364000),
         meanRadiusKm: 58232,
         surfaceGravity: 10.44,
         orbit: {
@@ -410,7 +446,9 @@ const rawBodies: Record<string, IRawCelestialBody> = {
     Mimas: {
         name: "Mimas",
         celestialType: CelestialNodeType.MOON,
-        ellipsoid: Ellipsoid.fromSemiMajorAxisAndInverseFlattening("Mimas", 198200, Infinity),
+        // Three radii in pck00011.tpc, 207.8, 196.7 and 190.6 km: an ellipsoid of revolution cannot hold them.
+        // The ellipsoid is a sphere of the mean radius of the JPL satellite physical parameters.
+        ellipsoid: Ellipsoid.sphere("Mimas", 198200),
         meanRadiusKm: 198.2,
         surfaceGravity: 0.064,
         parent: "Saturn",
@@ -440,7 +478,9 @@ const rawBodies: Record<string, IRawCelestialBody> = {
     Enceladus: {
         name: "Enceladus",
         celestialType: CelestialNodeType.MOON,
-        ellipsoid: Ellipsoid.fromSemiMajorAxisAndInverseFlattening("Enceladus", 252100, Infinity),
+        // Three radii in pck00011.tpc, 256.6, 251.4 and 248.3 km: an ellipsoid of revolution cannot hold them.
+        // The ellipsoid is a sphere of the mean radius of the JPL satellite physical parameters.
+        ellipsoid: Ellipsoid.sphere("Enceladus", 252100),
         meanRadiusKm: 252.1,
         surfaceGravity: 0.113,
         parent: "Saturn",
@@ -466,7 +506,9 @@ const rawBodies: Record<string, IRawCelestialBody> = {
     Tethys: {
         name: "Tethys",
         celestialType: CelestialNodeType.MOON,
-        ellipsoid: Ellipsoid.fromSemiMajorAxisAndInverseFlattening("Tethys", 531100, Infinity),
+        // Three radii in pck00011.tpc, 538.4, 528.3 and 526.3 km: an ellipsoid of revolution cannot hold them.
+        // The ellipsoid is a sphere of the mean radius of the JPL satellite physical parameters.
+        ellipsoid: Ellipsoid.sphere("Tethys", 531100),
         meanRadiusKm: 531.1,
         surfaceGravity: 0.146,
         parent: "Saturn",
@@ -497,7 +539,9 @@ const rawBodies: Record<string, IRawCelestialBody> = {
     Dione: {
         name: "Dione",
         celestialType: CelestialNodeType.MOON,
-        ellipsoid: Ellipsoid.fromSemiMajorAxisAndInverseFlattening("Dione", 561400, Infinity),
+        // Three radii in pck00011.tpc, 563.4, 561.3 and 559.6 km: an ellipsoid of revolution cannot hold them.
+        // The ellipsoid is a sphere of the mean radius of the JPL satellite physical parameters.
+        ellipsoid: Ellipsoid.sphere("Dione", 561400),
         meanRadiusKm: 561.4,
         surfaceGravity: 0.232,
         parent: "Saturn",
@@ -527,8 +571,10 @@ const rawBodies: Record<string, IRawCelestialBody> = {
     Rhea: {
         name: "Rhea",
         celestialType: CelestialNodeType.MOON,
-        ellipsoid: Ellipsoid.fromSemiMajorAxisAndInverseFlattening("Rhea", 763800, Infinity),
-        meanRadiusKm: 763.8,
+        // Three radii in pck00011.tpc, 765.0, 763.1 and 762.4 km: an ellipsoid of revolution cannot hold them.
+        // The ellipsoid is a sphere of the mean radius of the JPL satellite physical parameters.
+        ellipsoid: Ellipsoid.sphere("Rhea", 763500),
+        meanRadiusKm: 763.5,
         surfaceGravity: 0.264,
         parent: "Saturn",
         // JPL mean elements, row Rhea: ephemeris SAT441, Laplace plane, pole R.A. 40.6, Dec. 83.5, P 4.517503 d.
@@ -560,8 +606,10 @@ const rawBodies: Record<string, IRawCelestialBody> = {
     Titan: {
         name: "Titan",
         celestialType: CelestialNodeType.MOON,
-        ellipsoid: Ellipsoid.fromSemiMajorAxisAndInverseFlattening("Titan", 2574730, Infinity),
-        meanRadiusKm: 2574.7,
+        // Three radii in pck00011.tpc, 2575.15, 2574.78 and 2574.47 km: an ellipsoid of revolution cannot hold them.
+        // The ellipsoid is a sphere of the mean radius of the JPL satellite physical parameters.
+        ellipsoid: Ellipsoid.sphere("Titan", 2574760),
+        meanRadiusKm: 2574.76,
         surfaceGravity: 1.352,
         parent: "Saturn",
         // JPL mean elements, row Titan: ephemeris SAT441, Laplace plane, pole R.A. 36.4, Dec. 84.0, P 15.945448 d.
@@ -583,8 +631,10 @@ const rawBodies: Record<string, IRawCelestialBody> = {
     Iapetus: {
         name: "Iapetus",
         celestialType: CelestialNodeType.MOON,
-        ellipsoid: Ellipsoid.fromSemiMajorAxisAndInverseFlattening("Iapetus", 734500, Infinity),
-        meanRadiusKm: 734.5,
+        // Ellipsoid BODY608_RADII of pck00011.tpc: 745.7 km equatorial, 712.1 km polar.
+        // Mean radius: the JPL satellite physical parameters.
+        ellipsoid: Ellipsoid.fromAxes("Iapetus", 745700, 712100),
+        meanRadiusKm: 734.3,
         surfaceGravity: 0.223,
         parent: "Saturn",
         // JPL mean elements, row Iapetus: ephemeris SAT441, Laplace plane, pole R.A. 288.7, Dec. 78.9,
@@ -613,7 +663,9 @@ const rawBodies: Record<string, IRawCelestialBody> = {
     Uranus: {
         name: "Uranus",
         celestialType: CelestialNodeType.PLANET,
-        ellipsoid: Ellipsoid.fromSemiMajorAxisAndInverseFlattening("Uranus", 25559000, 43.616),
+        // Ellipsoid BODY799_RADII of pck00011.tpc at the 1 bar level: 25559 km equatorial, 24973 km polar,
+        // as in the NASA Uranus Fact Sheet. Mean radius: volumetric mean radius of the fact sheet.
+        ellipsoid: Ellipsoid.fromAxes("Uranus", 25559000, 24973000),
         meanRadiusKm: 25362,
         surfaceGravity: 8.87,
         orbit: {
@@ -635,7 +687,9 @@ const rawBodies: Record<string, IRawCelestialBody> = {
     Miranda: {
         name: "Miranda",
         celestialType: CelestialNodeType.MOON,
-        ellipsoid: Ellipsoid.fromSemiMajorAxisAndInverseFlattening("Miranda", 235800, Infinity),
+        // Three radii in pck00011.tpc, 240.4, 234.2 and 232.9 km: an ellipsoid of revolution cannot hold them.
+        // The ellipsoid is a sphere of the mean radius of the JPL satellite physical parameters.
+        ellipsoid: Ellipsoid.sphere("Miranda", 235800),
         meanRadiusKm: 235.8,
         surfaceGravity: 0.079,
         parent: "Uranus",
@@ -666,7 +720,9 @@ const rawBodies: Record<string, IRawCelestialBody> = {
     Ariel: {
         name: "Ariel",
         celestialType: CelestialNodeType.MOON,
-        ellipsoid: Ellipsoid.fromSemiMajorAxisAndInverseFlattening("Ariel", 578900, Infinity),
+        // Three radii in pck00011.tpc, 581.1, 577.9 and 577.7 km: an ellipsoid of revolution cannot hold them.
+        // The ellipsoid is a sphere of the mean radius of the JPL satellite physical parameters.
+        ellipsoid: Ellipsoid.sphere("Ariel", 578900),
         meanRadiusKm: 578.9,
         surfaceGravity: 0.269,
         parent: "Uranus",
@@ -688,7 +744,8 @@ const rawBodies: Record<string, IRawCelestialBody> = {
     Umbriel: {
         name: "Umbriel",
         celestialType: CelestialNodeType.MOON,
-        ellipsoid: Ellipsoid.fromSemiMajorAxisAndInverseFlattening("Umbriel", 584700, Infinity),
+        // Sphere BODY702_RADII of pck00011.tpc, 584.7 km, the mean radius of the JPL satellite physical parameters.
+        ellipsoid: Ellipsoid.sphere("Umbriel", 584700),
         meanRadiusKm: 584.7,
         surfaceGravity: 0.2,
         parent: "Uranus",
@@ -713,8 +770,9 @@ const rawBodies: Record<string, IRawCelestialBody> = {
     Titania: {
         name: "Titania",
         celestialType: CelestialNodeType.MOON,
-        ellipsoid: Ellipsoid.fromSemiMajorAxisAndInverseFlattening("Titania", 788400, Infinity),
-        meanRadiusKm: 788.4,
+        // Sphere BODY703_RADII of pck00011.tpc, 788.9 km, the mean radius of the JPL satellite physical parameters.
+        ellipsoid: Ellipsoid.sphere("Titania", 788900),
+        meanRadiusKm: 788.9,
         surfaceGravity: 0.367,
         parent: "Uranus",
         // JPL mean elements, row Titania: ephemeris URA182, equatorial (pole as for Miranda), P 8.705869 d.
@@ -738,7 +796,8 @@ const rawBodies: Record<string, IRawCelestialBody> = {
     Oberon: {
         name: "Oberon",
         celestialType: CelestialNodeType.MOON,
-        ellipsoid: Ellipsoid.fromSemiMajorAxisAndInverseFlattening("Oberon", 761400, Infinity),
+        // Sphere BODY704_RADII of pck00011.tpc, 761.4 km, the mean radius of the JPL satellite physical parameters.
+        ellipsoid: Ellipsoid.sphere("Oberon", 761400),
         meanRadiusKm: 761.4,
         surfaceGravity: 0.346,
         parent: "Uranus",
@@ -760,7 +819,9 @@ const rawBodies: Record<string, IRawCelestialBody> = {
     Neptune: {
         name: "Neptune",
         celestialType: CelestialNodeType.PLANET,
-        ellipsoid: Ellipsoid.fromSemiMajorAxisAndInverseFlattening("Neptune", 24764000, 58.5),
+        // Ellipsoid BODY899_RADII of pck00011.tpc at the 1 bar level: 24764 km equatorial, 24341 km polar,
+        // as in the NASA Neptune Fact Sheet. Mean radius: volumetric mean radius of the fact sheet.
+        ellipsoid: Ellipsoid.fromAxes("Neptune", 24764000, 24341000),
         meanRadiusKm: 24622,
         surfaceGravity: 11.15,
         orbit: {
@@ -788,8 +849,10 @@ const rawBodies: Record<string, IRawCelestialBody> = {
     Triton: {
         name: "Triton",
         celestialType: CelestialNodeType.MOON,
-        ellipsoid: Ellipsoid.fromSemiMajorAxisAndInverseFlattening("Triton", 1353400, Infinity),
-        meanRadiusKm: 1353.4,
+        // Sphere BODY801_RADII of pck00011.tpc, 1352.6 km, the mean radius of the JPL satellite physical parameters.
+        // The NASA Neptunian Satellite Fact Sheet gives 1353.4 km.
+        ellipsoid: Ellipsoid.sphere("Triton", 1352600),
+        meanRadiusKm: 1352.6,
         surfaceGravity: 0.779,
         parent: "Neptune",
         // JPL mean elements, row Triton: ephemeris NEP098, "with respect to the planet's equatorial plane",
@@ -814,15 +877,19 @@ const rawBodies: Record<string, IRawCelestialBody> = {
     Ceres: {
         name: "Ceres",
         celestialType: CelestialNodeType.ASTEROID,
-        ellipsoid: Ellipsoid.fromSemiMajorAxisAndInverseFlattening("Ceres", 476200, Infinity),
-        meanRadiusKm: 476.2,
+        // No rotation model, so no kernel shape. The JPL Small-Body Database gives three different extents, 964.4,
+        // 964.2 and 891.8 km (Nature 537, 2016): the ellipsoid is a sphere of half its diameter, 939.4 km.
+        ellipsoid: Ellipsoid.sphere("Ceres", 469700),
+        meanRadiusKm: 469.7,
         surfaceGravity: 0.28,
     },
     Vesta: {
         name: "Vesta",
         celestialType: CelestialNodeType.ASTEROID,
-        ellipsoid: Ellipsoid.fromSemiMajorAxisAndInverseFlattening("Vesta", 262700, Infinity),
-        meanRadiusKm: 262.7,
+        // No rotation model, so no kernel shape. The JPL Small-Body Database gives three different extents, 569.24,
+        // 554.48 and 452.66 km (Park et al. 2025): the ellipsoid is a sphere of half its diameter, 522.77 km.
+        ellipsoid: Ellipsoid.sphere("Vesta", 261385),
+        meanRadiusKm: 261.385,
         surfaceGravity: 0.25,
     },
 };

@@ -91,6 +91,44 @@ Against Horizons on 1 January 1950, 1 January 2000 and 1 January 2026, the direc
 - A precessing ellipse carries no resonance, no libration of the orbit and no short-period perturbation. The rates are constant; the model is not valid outside the interval of the catalogue.
 - The periapsis of the rows of Saturn is unsure, as said above: it moves the moon by up to twice the eccentricity (3.3 degrees for Titan) and changes its distance by up to 3 percent.
 
+## Radii of the bodies
+
+Each body carries two radii: a reference ellipsoid, the surface from which altitudes are counted, and a mean radius. Both were read on 5 December 2026 in NASA sources; the comment above each ellipsoid in `src/solar-system.ts` gives the values read, and `tests/fixtures/body-radii.json` holds them for the tests.
+
+- **Ellipsoid.** The shape `BODYnnn_RADII` of the kernel that gives the rotation of the body ([pck00011.tpc](https://naif.jpl.nasa.gov/pub/naif/generic_kernels/pck/pck00011.tpc), or [pck00010.tpc](https://naif.jpl.nasa.gov/pub/naif/generic_kernels/pck/pck00010.tpc) for Mars, Phobos and Deimos), when that shape is a sphere or has two equal equatorial radii. The kernel gives three different radii for Phobos, Deimos, Io, Europa, Mimas, Enceladus, Tethys, Dione, Rhea, Titan, Miranda and Ariel; an ellipsoid of revolution cannot hold them, so these bodies take a sphere of their mean radius. The Earth keeps WGS84.
+- **Mean radius.** The volumetric mean radius of the [NASA fact sheets](https://nssdc.gsfc.nasa.gov/planetary/factsheet/) for the Sun and the planets. For the moons, the mean radius of the NASA JPL table [Planetary Satellite Physical Parameters](https://ssd.jpl.nasa.gov/sats/phys_par/), which takes it from the 2015 report of the IAU working group, the report of pck00011.tpc.
+- **Ceres and Vesta.** They have no rotation model, so no kernel applies. The [NASA JPL Small-Body Database](https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html) gives three different extents for each; their sphere has half the diameter of the database.
+
+The check changed these values:
+
+| Body                             | Before                                         | Now                                       |
+| -------------------------------- | ---------------------------------------------- | ----------------------------------------- |
+| Mercury                          | sphere of 2439.7 km                            | ellipsoid 2440.53 km and 2438.26 km       |
+| Moon                             | sphere of 1738.1 km, the equatorial radius     | sphere of 1737.4 km                       |
+| Phobos                           | 11.1 km                                        | 11.08 km                                  |
+| Jupiter, Saturn, Uranus, Neptune | polar radius from a rounded inverse flattening | polar radius of the kernel                |
+| Io                               | 1821.6 km                                      | 1821.49 km                                |
+| Ganymede                         | 2634.1 km                                      | 2631.2 km                                 |
+| Rhea                             | 763.8 km                                       | 763.5 km                                  |
+| Titan                            | 2574.73 km (ellipsoid), 2574.7 km (mean)       | 2574.76 km                                |
+| Iapetus                          | sphere of 734.5 km                             | ellipsoid 745.7 km and 712.1 km; 734.3 km |
+| Titania                          | 788.4 km                                       | 788.9 km                                  |
+| Triton                           | 1353.4 km                                      | 1352.6 km                                 |
+| Ceres                            | 476.2 km                                       | 469.7 km                                  |
+| Vesta                            | 262.7 km                                       | 261.385 km                                |
+
+The rounded inverse flattening of Neptune, 58.5, put its pole 0.3 km below the 24341 km of the kernel; the other three planets were within 10 metres. The previous values of Phobos, Io, Ganymede, Rhea, Titan, Iapetus, Titania, Ceres and Vesta are in none of the sources read. Those of Mercury, the Moon and Triton are in a fact sheet, and the table above says what replaces them.
+
+Where the NASA sources disagree:
+
+- **Triton.** 1352.6 km in the JPL table and the kernel; 1353.4 km in the Neptunian Satellite Fact Sheet. The JPL table is kept.
+- **Io.** 1821.49 km in the JPL table; 1821.5 km, rounded, in the Jovian Satellite Fact Sheet.
+- **Earth.** pck00011.tpc gives the IAU radii 6378.1366 km and 6356.7519 km; the Earth Fact Sheet gives those of WGS84, 6378.137 km and 6356.752 km. WGS84 is kept, as the ellipsoid of satellite positioning.
+- **Moon.** The fact sheet gives 1738.1 km at the equator and 1736.0 km at the poles; the kernel and the JPL table give the sphere of the mean radius, 1737.4 km, which is kept.
+- **Ceres and Vesta.** pck00011.tpc gives 487.3, 487.3 and 446 km for Ceres and 289, 280 and 229 km for Vesta; the Small-Body Database gives extents of 964.4, 964.2 and 891.8 km (Nature 537, 2016) and of 569.24, 554.48 and 452.66 km (Park et al. 2025).
+
+The surface gravity of each body was not part of this check.
+
 ## Time and observer models
 
 UTC Date input is labelled as an approximation to the dynamical date. No leap-second table or UTC/TT/TDB conversion is supplied. JulianDate requires the scale when a raw Julian day is provided. Earth observer equations use the analytical [SunCalc](https://github.com/mourner/suncalc) model and its Earth refraction convention. Horizon event statuses describe this approximate model, not certified observational predictions.
@@ -170,6 +208,8 @@ Offline tests use NASA/JPL Horizons geometric heliocentric vectors at JD 2451545
 The star and atmosphere tests use published control values: the IAU 2015 nominal solar irradiance (1361 W/m^2) for the integral of the black-body irradiance, the Wien displacement constant for its peak, the base pressures and the top temperature of the U.S. Standard Atmosphere 1976 for the Earth profile, and the mean molecular weight and scale height of the NASA Mars Fact Sheet for Mars. They also check the hydrostatic balance by finite differences, and the Sun direction in the Earth frame against the SunCalc observer model. The rotation tests compare the pole and the prime meridian of the 29 bodies, at three dates, with values computed from the text of the NASA kernels. They also check the pole of Mars against the NASA Mars Fact Sheet (the pole and the 25.19 degrees of obliquity to the orbit) and against the series of the kernel pck00011.tpc from 1805 to 2050, the 6.68 degrees between the axis of the Moon and its orbit normal (NASA Moon Fact Sheet), the retrograde orbit of Triton and the sense of revolution of the moons of Uranus.
 
 The satellite tests use Horizons geometric vectors of the 19 moons relative to the centre of their planet, in ecliptic J2000, at JD 2433282.5, 2451545.0 and 2461041.5 TDB (`tests/fixtures/horizons-satellites.json`, with the template of the request). They bound the direction of each moon seen from its planet, its distance and the height of the Horizons position above the modelled orbit plane, with wider bounds, each explained in the test, for Mimas, Enceladus, Titan, Iapetus and Triton. They also check that the spin axis of each moon stays next to the normal of its orbit, that its prime meridian stays towards its planet, that its mean motion is its rotation rate, and the conventions of the reference plane on a synthetic orbit.
+
+The radius tests read `tests/fixtures/body-radii.json`, the radii of the 31 bodies as printed in the kernels, the NASA fact sheets, the JPL satellite table and the JPL Small-Body Database. They check the mean radius of each body, and that its ellipsoid follows the rule of the section on radii: the kernel shape when its equatorial radii are equal, a sphere of the mean radius otherwise, WGS84 for the Earth.
 
 ### Cross-check outside NASA
 
