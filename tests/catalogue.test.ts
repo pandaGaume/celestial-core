@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { Ellipsoid } from "@spacexr/geodesy";
-import { Acceleration, Length } from "quantia";
+import { Acceleration, Length } from "@spacexr/quantia";
 import {
     SolarSystemBodies,
     computeSolarSystemEphemeris,
@@ -19,7 +19,7 @@ describe("catalogue and geometric ephemerides", () => {
         expect(SolarSystemBodies.Mars.orbit?.lengthUnit).toBe(Length.Units.Au);
         expect(SolarSystemBodies.Phobos.orbit?.lengthUnit).toBe(Length.Units.Km);
         expect(Object.isFrozen(SolarSystemBodies.Mars)).toBe(true);
-        expect(MoonKnownPlaces.ApolloLandingSites.Apollo11.latitude).toBe(0.6744);
+        expect(MoonKnownPlaces.ApolloLandingSites.Apollo11.latitude).toBe(0.67416);
     });
     it("returns finite metre positions, unit axes and wrapped angles", () => {
         const states = computeSolarSystemEphemeris(JulianDate.fromJulianDay(2451545, "TDB"));

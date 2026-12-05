@@ -16,7 +16,7 @@ export interface IHarvardClassificationIndex {
     M: SpectralClass;
 }
 
-import { Temperature, Length, Mass, Luminosity } from "quantia";
+import { Temperature, Length, Mass, Luminosity } from "@spacexr/quantia";
 import { QuantityBounds } from "./quantity-bounds";
 
 /**

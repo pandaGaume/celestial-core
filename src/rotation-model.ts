@@ -1,12 +1,13 @@
-import { Angle, Timespan, AngularVelocity } from "quantia";
-import { Scalar } from "quantia";
+import { Angle, Timespan, AngularVelocity } from "@spacexr/quantia";
+import { Scalar } from "@spacexr/quantia";
 
 /**
  * Parameters describing the orientation and spin of a body's rotation axis,
  * following the IAU WGCCRE convention: the pole direction is given as a
  * right-ascension / declination pair in the ICRS equatorial J2000 frame, and
  * the prime meridian is described by an offset W0 plus an angular rate Wdot.
- * Optional ...DotT terms model a small linear drift per Julian century.
+ * Optional ...DotT terms model a small linear drift per Julian century, and optional
+ * periodic terms model the precession and the libration that a linear drift cannot follow.
  */
 export interface IRotationModelParameters {
     /** Pole right ascension at J2000 (deg). */
@@ -21,14 +22,47 @@ export interface IRotationModelParameters {
     alpha0DotT?: number;
     /** Linear drift of delta0 per Julian century (deg). */
     delta0DotT?: number;
+    /** Periodic corrections of the pole and of the prime meridian. None by default. */
+    periodicTerms?: readonly IRotationPeriodicTerm[];
+}
+
+/**
+ * One periodic correction of a rotation model, in the form of the NASA NAIF planetary constants kernels.
+ * Its argument is an angle that grows at a constant rate: argument = phase + rate * T,
+ * with T in Julian centuries of 36525 days from J2000.
+ * The pole right ascension receives alpha * sin(argument), the pole declination receives
+ * delta * cos(argument), and the prime-meridian angle receives W * sin(argument).
+ */
+export interface IRotationPeriodicTerm {
+    /** Argument at J2000 (deg). */
+    phase: number;
+    /** Rate of the argument (deg per Julian century). */
+    rate: number;
+    /** Amplitude on the pole right ascension, multiplied by the sine of the argument (deg). Zero by default. */
+    alpha?: number;
+    /** Amplitude on the pole declination, multiplied by the cosine of the argument (deg). Zero by default. */
+    delta?: number;
+    /** Amplitude on the prime-meridian angle, multiplied by the sine of the argument (deg). Zero by default. */
+    W?: number;
+}
+
+/** Orientation of a body at a date: where its pole points and how far it has turned. */
+export interface IRotationOrientation {
+    /** Right ascension of the pole in the equatorial J2000 frame (deg). */
+    readonly poleRightAscensionDegrees: number;
+    /** Declination of the pole in the equatorial J2000 frame (deg). */
+    readonly poleDeclinationDegrees: number;
+    /** Prime-meridian angle W, measured along the equator of the body from its node on the J2000 equator (deg, not wrapped). */
+    readonly primeMeridianDegrees: number;
 }
 
 /**
  * Immutable pole direction and prime-meridian rotation model.
  * Pole coordinates use equatorial J2000 degrees. W0 is the prime-meridian angle
  * at J2000, and Wdot is its signed rate in degrees per fixed 86400-second day.
- * Linear pole drifts are degrees per Julian century. Obliquity and sidereal
- * period are derived Quantia values; a stationary axis has no finite period.
+ * Linear pole drifts are degrees per Julian century. Periodic terms add sines and cosines
+ * of angles that grow with time; orientationAt evaluates the whole model at a date.
+ * Obliquity and sidereal period are derived Quantia values; a stationary axis has no finite period.
  */
 export class RotationModel {
     /**
@@ -67,6 +101,10 @@ export class RotationModel {
      * Signed prime-meridian angular rate, degrees per fixed day.
      */
     public readonly Wdot: number;
+    /**
+     * Periodic corrections, frozen, with every amplitude present. Empty when the model is linear.
+     */
+    public readonly periodicTerms: readonly Readonly<Required<IRotationPeriodicTerm>>[];
 
     /**
      * Store the documented RotationModel values. Inputs use the units specified by the class contract.
@@ -83,6 +121,20 @@ export class RotationModel {
         ])
             if (!Number.isFinite(value)) throw new RangeError("Rotational elements must be finite");
         if (Math.abs(params.delta0) > 90) throw new RangeError("Pole declination must be in -90..90 degrees");
+        this.periodicTerms = Object.freeze(
+            (params.periodicTerms ?? []).map((term) => {
+                const copy = {
+                    phase: term.phase,
+                    rate: term.rate,
+                    alpha: term.alpha ?? 0,
+                    delta: term.delta ?? 0,
+                    W: term.W ?? 0,
+                };
+                if (!Object.values(copy).every(Number.isFinite))
+                    throw new RangeError("Periodic rotation terms must be finite");
+                return Object.freeze(copy);
+            }),
+        );
         this.alpha0 = params.alpha0;
         this.delta0 = params.delta0;
         this.W0 = params.W0;
@@ -93,13 +145,37 @@ export class RotationModel {
     }
 
     /**
-     * Angle between this spin axis and the ecliptic J2000 north pole.
-     * Derived from (alpha0, delta0) , returned as a positive angle.
+     * Evaluate the pole and the prime meridian at a date: the constant terms, the linear drifts
+     * and the periodic terms. The prime-meridian angle is not wrapped.
+     * @param daysSinceJ2000 - Days of 86400 seconds from J2000 (JD 2451545.0), in the TDB scale of the model.
+     * @returns Pole right ascension, pole declination and prime-meridian angle, in degrees.
+     * @throws RangeError when the date is not finite.
+     */
+    public orientationAt(daysSinceJ2000: number): IRotationOrientation {
+        if (!Number.isFinite(daysSinceJ2000)) throw new RangeError("Rotation date must be finite");
+        const centuries = daysSinceJ2000 / 36525;
+        let alpha = this.alpha0 + this.alpha0DotT * centuries,
+            delta = this.delta0 + this.delta0DotT * centuries,
+            w = this.W0 + this.Wdot * daysSinceJ2000;
+        for (const term of this.periodicTerms) {
+            const argument = (term.phase + term.rate * centuries) * Scalar.DEG2RAD,
+                sine = Math.sin(argument);
+            alpha += term.alpha * sine;
+            delta += term.delta * Math.cos(argument);
+            w += term.W * sine;
+        }
+        return { poleRightAscensionDegrees: alpha, poleDeclinationDegrees: delta, primeMeridianDegrees: w };
+    }
+
+    /**
+     * Angle between this spin axis at J2000 and the ecliptic J2000 north pole.
+     * Derived from the pole at J2000, periodic terms included, and returned as a positive angle.
      */
     public get obliquity(): Angle {
         const eps = RotationModel.EclipticObliquityJ2000 * Scalar.DEG2RAD;
-        const alpha = this.alpha0 * Scalar.DEG2RAD;
-        const delta = this.delta0 * Scalar.DEG2RAD;
+        const pole = this.orientationAt(0);
+        const alpha = pole.poleRightAscensionDegrees * Scalar.DEG2RAD;
+        const delta = pole.poleDeclinationDegrees * Scalar.DEG2RAD;
         // Spin-axis unit vector in ecliptic J2000 (z component only is needed).
         const yEq = Math.cos(delta) * Math.sin(alpha);
         const zEq = Math.sin(delta);

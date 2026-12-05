@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { Angle, AngularVelocity, Length, Timespan } from "quantia";
+import { Angle, AngularVelocity, Length, Timespan } from "@spacexr/quantia";
 import {
     solveKepler,
     solveKeplerRadians,

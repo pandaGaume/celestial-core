@@ -1,4 +1,4 @@
-import { Temperature } from "quantia";
+import { Temperature } from "@spacexr/quantia";
 import { SpectralClass, MorganKeenanClass, type MKLuminosity } from "./spectral-class";
 /** Empirical display-colour row, not a physical stellar spectrum. */
 export interface IColorInfoPair {

@@ -1,4 +1,4 @@
-import { Angle, AngularVelocity, Length, Timespan } from "quantia";
+import { Angle, AngularVelocity, Length, Timespan } from "@spacexr/quantia";
 import type { ICelestialBody } from "./types";
 
 /** Solve M = E - e*sin(E) for an elliptic orbit; radians in and out, principal branch -pi..pi. */

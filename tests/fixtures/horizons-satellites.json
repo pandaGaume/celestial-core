@@ -1,0 +1,401 @@
+{
+    "description": "Geometric positions of the catalogue moons relative to the centre of their planet, from the NASA JPL Horizons system. The values are those Horizons printed, in kilometres, with the exponents rewritten by the code formatter. Read on 5 December 2026.",
+    "sourceTemplate": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND=%27{command}%27&CENTER=%27500%40{centreCode}%27&EPHEM_TYPE=%27VECTORS%27&TLIST=%272433282.5%2C2451545.0%2C2461041.5%27&REF_PLANE=%27ECLIPTIC%27&REF_SYSTEM=%27ICRF%27&OUT_UNITS=%27KM-S%27&VEC_TABLE=%271%27&VEC_CORR=%27NONE%27&CSV_FORMAT=%27YES%27&OBJ_DATA=%27NO%27",
+    "timeScale": "TDB",
+    "frame": "ecliptic J2000 (ICRF), origin at the centre of the planet",
+    "bodies": [
+        {
+            "name": "Phobos",
+            "centre": "Mars",
+            "command": 401,
+            "centreCode": 499,
+            "ephemeris": "mar099",
+            "states": [
+                {
+                    "julianDate": 2433282.5,
+                    "kilometres": [-5.896305555370683e3, 6.577205532469873e3, 3.167734965637713e3]
+                },
+                {
+                    "julianDate": 2451545,
+                    "kilometres": [-1.988977928515696e3, -9.287523660834324e3, 5.581614280277313e2]
+                },
+                {
+                    "julianDate": 2461041.5,
+                    "kilometres": [-2.628223272465979e3, -8.831189166542521e3, 6.368696533973475e2]
+                }
+            ]
+        },
+        {
+            "name": "Deimos",
+            "centre": "Mars",
+            "command": 402,
+            "centreCode": 499,
+            "ephemeris": "mar099",
+            "states": [
+                {
+                    "julianDate": 2433282.5,
+                    "kilometres": [7.332773153883993e3, -2.161218117254178e4, -5.392589622537416e3]
+                },
+                {
+                    "julianDate": 2451545,
+                    "kilometres": [1.036644028857383e4, -1.999533907222152e4, -6.530543992997214e3]
+                },
+                {
+                    "julianDate": 2461041.5,
+                    "kilometres": [1.086368893177189e4, 2.05031909394376e4, -3.415592003418154e3]
+                }
+            ]
+        },
+        {
+            "name": "Io",
+            "centre": "Jupiter",
+            "command": 501,
+            "centreCode": 599,
+            "ephemeris": "jup365_merged",
+            "states": [
+                {
+                    "julianDate": 2433282.5,
+                    "kilometres": [6.71447483916824e4, 4.176399812362629e5, 1.570073679869797e4]
+                },
+                { "julianDate": 2451545, "kilometres": [3.99714236329573e5, 1.292666509466162e5, 1.066325607327993e4] },
+                {
+                    "julianDate": 2461041.5,
+                    "kilometres": [3.711829634758106e5, -2.012935663765975e5, -1.969156881940231e3]
+                }
+            ]
+        },
+        {
+            "name": "Europa",
+            "centre": "Jupiter",
+            "command": 502,
+            "centreCode": 599,
+            "ephemeris": "jup365_merged",
+            "states": [
+                {
+                    "julianDate": 2433282.5,
+                    "kilometres": [6.110133973295395e5, -2.742382560039806e5, -6.214633360575812e3]
+                },
+                {
+                    "julianDate": 2451545,
+                    "kilometres": [-5.612444737473305e5, -3.560130586113582e5, -1.795409763917836e4]
+                },
+                {
+                    "julianDate": 2461041.5,
+                    "kilometres": [8.255014490144156e4, -6.695272467844612e5, -1.909031960506947e4]
+                }
+            ]
+        },
+        {
+            "name": "Ganymede",
+            "centre": "Jupiter",
+            "command": 503,
+            "centreCode": 599,
+            "ephemeris": "jup365_merged",
+            "states": [
+                {
+                    "julianDate": 2433282.5,
+                    "kilometres": [1.035680792324303e6, 2.713280612812517e5, 2.361138796841909e4]
+                },
+                {
+                    "julianDate": 2451545,
+                    "kilometres": [-8.213450948603005e5, -6.853888243299203e5, -3.455773734835535e4]
+                },
+                {
+                    "julianDate": 2461041.5,
+                    "kilometres": [1.011876358680033e6, -3.438550460846851e5, 1.524008883722767e3]
+                }
+            ]
+        },
+        {
+            "name": "Callisto",
+            "centre": "Jupiter",
+            "command": 504,
+            "centreCode": 599,
+            "ephemeris": "jup365_merged",
+            "states": [
+                {
+                    "julianDate": 2433282.5,
+                    "kilometres": [1.731095217074158e6, -7.058936873736595e5, -5.940505569211848e3]
+                },
+                { "julianDate": 2451545, "kilometres": [3.250797306331359e5, 1.852260033701718e6, 6.47547663980982e4] },
+                {
+                    "julianDate": 2461041.5,
+                    "kilometres": [1.039097677071722e4, 1.879128385887557e6, 5.89511847155476e4]
+                }
+            ]
+        },
+        {
+            "name": "Mimas",
+            "centre": "Saturn",
+            "command": 601,
+            "centreCode": 699,
+            "ephemeris": "sat441l",
+            "states": [
+                {
+                    "julianDate": 2433282.5,
+                    "kilometres": [-1.746628530975625e5, 6.838380150066689e4, -2.264618585564381e4]
+                },
+                {
+                    "julianDate": 2451545,
+                    "kilometres": [1.409879472012177e5, -1.076429345783238e5, 4.439863594010869e4]
+                },
+                {
+                    "julianDate": 2461041.5,
+                    "kilometres": [-1.438104364490116e5, 1.069378486289682e5, -4.506195626809651e4]
+                }
+            ]
+        },
+        {
+            "name": "Enceladus",
+            "centre": "Saturn",
+            "command": 602,
+            "centreCode": 699,
+            "ephemeris": "sat441l",
+            "states": [
+                {
+                    "julianDate": 2433282.5,
+                    "kilometres": [-7.470590341615058e4, -1.9608100461603e5, 1.100015057071397e5]
+                },
+                {
+                    "julianDate": 2451545,
+                    "kilometres": [1.61710097341096e5, -1.593248131268961e5, 6.778657338079537e4]
+                },
+                {
+                    "julianDate": 2461041.5,
+                    "kilometres": [-2.358658370892585e5, -1.183352633310321e4, 2.907413053843278e4]
+                }
+            ]
+        },
+        {
+            "name": "Tethys",
+            "centre": "Saturn",
+            "command": 603,
+            "centreCode": 699,
+            "ephemeris": "sat441l",
+            "states": [
+                {
+                    "julianDate": 2433282.5,
+                    "kilometres": [2.761729916653729e5, -1.006693156134284e5, 2.033173238453381e4]
+                },
+                {
+                    "julianDate": 2451545,
+                    "kilometres": [2.170337614667597e5, -1.864410864280699e5, 7.059099785668746e4]
+                },
+                {
+                    "julianDate": 2461041.5,
+                    "kilometres": [-1.63818738018959e5, 2.234159967439345e5, -1.003264967344011e5]
+                }
+            ]
+        },
+        {
+            "name": "Dione",
+            "centre": "Saturn",
+            "command": 604,
+            "centreCode": 699,
+            "ephemeris": "sat441l",
+            "states": [
+                {
+                    "julianDate": 2433282.5,
+                    "kilometres": [1.225626530476835e5, 3.119008649792878e5, -1.754785103483488e5]
+                },
+                {
+                    "julianDate": 2451545,
+                    "kilometres": [2.285486335990705e5, -2.738155473331758e5, 1.211417443204962e5]
+                },
+                {
+                    "julianDate": 2461041.5,
+                    "kilometres": [-2.46118312387331e5, -2.439988384517319e5, 1.51514297078103e5]
+                }
+            ]
+        },
+        {
+            "name": "Rhea",
+            "centre": "Saturn",
+            "command": 605,
+            "centreCode": 699,
+            "ephemeris": "sat441l",
+            "states": [
+                {
+                    "julianDate": 2433282.5,
+                    "kilometres": [4.221019809613532e5, -2.929738207896824e5, 1.154852110450978e5]
+                },
+                {
+                    "julianDate": 2451545,
+                    "kilometres": [-5.247623777200788e5, -1.48448332811442e3, 5.464107997565647e4]
+                },
+                {
+                    "julianDate": 2461041.5,
+                    "kilometres": [-2.675854074376423e5, -3.907698432590646e5, 2.316102928544492e5]
+                }
+            ]
+        },
+        {
+            "name": "Titan",
+            "centre": "Saturn",
+            "command": 606,
+            "centreCode": 699,
+            "ephemeris": "sat441l",
+            "states": [
+                {
+                    "julianDate": 2433282.5,
+                    "kilometres": [1.053386065490476e6, 4.905251922302668e5, -3.547012144826853e5]
+                },
+                {
+                    "julianDate": 2451545,
+                    "kilometres": [-9.468029384488795e5, 7.668680317005697e5, -3.029599876766361e5]
+                },
+                {
+                    "julianDate": 2461041.5,
+                    "kilometres": [1.1118513568692e6, -4.041790123461955e5, 9.778402521876342e4]
+                }
+            ]
+        },
+        {
+            "name": "Iapetus",
+            "centre": "Saturn",
+            "command": 608,
+            "centreCode": 699,
+            "ephemeris": "sat441l",
+            "states": [
+                {
+                    "julianDate": 2433282.5,
+                    "kilometres": [-2.976839329284204e6, 2.093263915017971e6, 6.966031298562058e4]
+                },
+                {
+                    "julianDate": 2451545,
+                    "kilometres": [-2.853773238772294e6, -2.01992831852764e6, 1.050756913128282e6]
+                },
+                {
+                    "julianDate": 2461041.5,
+                    "kilometres": [-1.569010153391406e6, 3.194134450195112e6, -4.20353954767692e5]
+                }
+            ]
+        },
+        {
+            "name": "Miranda",
+            "centre": "Uranus",
+            "command": 705,
+            "centreCode": 799,
+            "ephemeris": "ura184_merged",
+            "states": [
+                {
+                    "julianDate": 2433282.5,
+                    "kilometres": [7.030767595621489e4, -3.440629876709966e4, -1.036324510678242e5]
+                },
+                {
+                    "julianDate": 2451545,
+                    "kilometres": [-1.043295322347591e5, 4.597697372444254e3, -7.705250984837848e4]
+                },
+                {
+                    "julianDate": 2461041.5,
+                    "kilometres": [1.132063524079391e5, -2.372345838089686e4, 5.912095991629185e4]
+                }
+            ]
+        },
+        {
+            "name": "Ariel",
+            "centre": "Uranus",
+            "command": 701,
+            "centreCode": 799,
+            "ephemeris": "ura184_merged",
+            "states": [
+                {
+                    "julianDate": 2433282.5,
+                    "kilometres": [1.344563685781694e5, -4.71556486194725e4, -1.268028221276174e5]
+                },
+                {
+                    "julianDate": 2451545,
+                    "kilometres": [1.75677935523673e5, -4.670381793678207e4, -5.927344826004158e4]
+                },
+                {
+                    "julianDate": 2461041.5,
+                    "kilometres": [1.735403106439002e5, -2.760439262316874e4, 7.460511881010633e4]
+                }
+            ]
+        },
+        {
+            "name": "Umbriel",
+            "centre": "Uranus",
+            "command": 702,
+            "centreCode": 799,
+            "ephemeris": "ura184_merged",
+            "states": [
+                {
+                    "julianDate": 2433282.5,
+                    "kilometres": [-2.144537119159339e5, 2.521855735113038e4, -1.562043016125707e5]
+                },
+                {
+                    "julianDate": 2451545,
+                    "kilometres": [1.000103237187744e5, -5.502528645077557e4, -2.402550678962594e5]
+                },
+                {
+                    "julianDate": 2461041.5,
+                    "kilometres": [-5.248029918456691e4, 4.682221426175215e4, 2.554728740345067e5]
+                }
+            ]
+        },
+        {
+            "name": "Titania",
+            "centre": "Uranus",
+            "command": 703,
+            "centreCode": 799,
+            "ephemeris": "ura184_merged",
+            "states": [
+                {
+                    "julianDate": 2433282.5,
+                    "kilometres": [-4.067435944634412e5, 1.057826236808339e5, 1.202505523157853e5]
+                },
+                {
+                    "julianDate": 2451545,
+                    "kilometres": [-6.31070017574001e4, -4.644109442004217e4, -4.289064648943231e5]
+                },
+                {
+                    "julianDate": 2461041.5,
+                    "kilometres": [3.623080260562676e5, -1.094737694238329e5, -2.156370523981689e5]
+                }
+            ]
+        },
+        {
+            "name": "Oberon",
+            "centre": "Uranus",
+            "command": 704,
+            "centreCode": 799,
+            "ephemeris": "ura184_merged",
+            "states": [
+                {
+                    "julianDate": 2433282.5,
+                    "kilometres": [5.70324033013734e5, -1.206334514651861e5, 2.408645597481004e4]
+                },
+                {
+                    "julianDate": 2451545,
+                    "kilometres": [-5.605699599050765e5, 1.040368966132448e5, -1.24464167114476e5]
+                },
+                {
+                    "julianDate": 2461041.5,
+                    "kilometres": [2.89669879481092e5, 8.727237752318411e3, 5.054517119489763e5]
+                }
+            ]
+        },
+        {
+            "name": "Triton",
+            "centre": "Neptune",
+            "command": 801,
+            "centreCode": 899,
+            "ephemeris": "nep098_merged",
+            "states": [
+                {
+                    "julianDate": 2433282.5,
+                    "kilometres": [2.733018561663168e5, -9.962236432613971e4, -2.031429554128138e5]
+                },
+                {
+                    "julianDate": 2451545,
+                    "kilometres": [-2.056964744679369e5, 1.240615238227584e5, 2.610007739897959e5]
+                },
+                {
+                    "julianDate": 2461041.5,
+                    "kilometres": [-2.845866431494902e5, -3.02173206486218e4, 2.096073948503085e5]
+                }
+            ]
+        }
+    ]
+}

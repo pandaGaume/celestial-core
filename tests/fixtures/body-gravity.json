@@ -1,0 +1,158 @@
+{
+    "read": "2026-12-05",
+    "sources": {
+        "factSheet": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/",
+        "satellitePhysicalParameters": "https://ssd.jpl.nasa.gov/sats/phys_par/",
+        "smallBodyDatabase": "https://ssd-api.jpl.nasa.gov/sbdb.api?sstr={number}&phys-par=1"
+    },
+    "notes": [
+        "gmKm3PerS2: GM in cubic kilometres per second squared, from the source named by gmSource. The fact sheets print GM in units of 10^6 km^3/s^2.",
+        "factSheetMeanGravity: the Surface gravity (mean) printed by the fact sheet, in m/s^2, with factSheetDecimals decimals.",
+        "factSheetEquatorGravity: the Sun Fact Sheet prints only a surface gravity at the equator."
+    ],
+    "bodies": {
+        "Sun": {
+            "gmKm3PerS2": 132712000000,
+            "gmSource": "factSheet",
+            "factSheetEquatorGravity": 274
+        },
+        "Mercury": {
+            "gmKm3PerS2": 22032,
+            "gmSource": "factSheet",
+            "factSheetMeanGravity": 3.7,
+            "factSheetDecimals": 2
+        },
+        "Venus": {
+            "gmKm3PerS2": 324860,
+            "gmSource": "factSheet",
+            "factSheetMeanGravity": 8.87,
+            "factSheetDecimals": 2
+        },
+        "Earth": {
+            "gmKm3PerS2": 398600,
+            "gmSource": "factSheet",
+            "factSheetMeanGravity": 9.82,
+            "factSheetDecimals": 3
+        },
+        "Moon": {
+            "gmKm3PerS2": 4902.8,
+            "gmSource": "satellitePhysicalParameters",
+            "factSheetMeanGravity": 1.62,
+            "factSheetDecimals": 2
+        },
+        "Mars": {
+            "gmKm3PerS2": 42828,
+            "gmSource": "factSheet",
+            "factSheetMeanGravity": 3.73,
+            "factSheetDecimals": 2
+        },
+        "Phobos": {
+            "gmKm3PerS2": 0.0007087,
+            "gmSource": "satellitePhysicalParameters"
+        },
+        "Deimos": {
+            "gmKm3PerS2": 0.0000962,
+            "gmSource": "satellitePhysicalParameters"
+        },
+        "Jupiter": {
+            "gmKm3PerS2": 126687000,
+            "gmSource": "factSheet",
+            "factSheetMeanGravity": 25.92,
+            "factSheetDecimals": 2
+        },
+        "Io": {
+            "gmKm3PerS2": 5959.91547,
+            "gmSource": "satellitePhysicalParameters"
+        },
+        "Europa": {
+            "gmKm3PerS2": 3202.7121,
+            "gmSource": "satellitePhysicalParameters"
+        },
+        "Ganymede": {
+            "gmKm3PerS2": 9887.83275,
+            "gmSource": "satellitePhysicalParameters"
+        },
+        "Callisto": {
+            "gmKm3PerS2": 7179.2834,
+            "gmSource": "satellitePhysicalParameters"
+        },
+        "Saturn": {
+            "gmKm3PerS2": 37931000,
+            "gmSource": "factSheet",
+            "factSheetMeanGravity": 11.19,
+            "factSheetDecimals": 2
+        },
+        "Mimas": {
+            "gmKm3PerS2": 2.50349,
+            "gmSource": "satellitePhysicalParameters"
+        },
+        "Enceladus": {
+            "gmKm3PerS2": 7.21037,
+            "gmSource": "satellitePhysicalParameters"
+        },
+        "Tethys": {
+            "gmKm3PerS2": 41.21353,
+            "gmSource": "satellitePhysicalParameters"
+        },
+        "Dione": {
+            "gmKm3PerS2": 73.11607,
+            "gmSource": "satellitePhysicalParameters"
+        },
+        "Rhea": {
+            "gmKm3PerS2": 153.94175,
+            "gmSource": "satellitePhysicalParameters"
+        },
+        "Titan": {
+            "gmKm3PerS2": 8978.1371,
+            "gmSource": "satellitePhysicalParameters"
+        },
+        "Iapetus": {
+            "gmKm3PerS2": 120.51511,
+            "gmSource": "satellitePhysicalParameters"
+        },
+        "Uranus": {
+            "gmKm3PerS2": 5794000,
+            "gmSource": "factSheet",
+            "factSheetMeanGravity": 9.01,
+            "factSheetDecimals": 2
+        },
+        "Miranda": {
+            "gmKm3PerS2": 4.3,
+            "gmSource": "satellitePhysicalParameters"
+        },
+        "Ariel": {
+            "gmKm3PerS2": 83.5,
+            "gmSource": "satellitePhysicalParameters"
+        },
+        "Umbriel": {
+            "gmKm3PerS2": 85.1,
+            "gmSource": "satellitePhysicalParameters"
+        },
+        "Titania": {
+            "gmKm3PerS2": 226.9,
+            "gmSource": "satellitePhysicalParameters"
+        },
+        "Oberon": {
+            "gmKm3PerS2": 205.3,
+            "gmSource": "satellitePhysicalParameters"
+        },
+        "Neptune": {
+            "gmKm3PerS2": 6835100,
+            "gmSource": "factSheet",
+            "factSheetMeanGravity": 11.27,
+            "factSheetDecimals": 2
+        },
+        "Triton": {
+            "gmKm3PerS2": 1428.49546,
+            "gmSource": "satellitePhysicalParameters"
+        },
+        "Ceres": {
+            "gmKm3PerS2": 62.6284,
+            "gmSource": "smallBodyDatabase"
+        },
+        "Vesta": {
+            "gmKm3PerS2": 17.2882844,
+            "gmSource": "smallBodyDatabase"
+        }
+    }
+}

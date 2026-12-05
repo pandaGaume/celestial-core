@@ -1,4 +1,4 @@
-import { Angle, Length } from "quantia";
+import { Angle, Length } from "@spacexr/quantia";
 import { CelestialTracker, type HorizonVector, type ISunTimes, type IMoonTimes } from "./earth-observer";
 function coordinates(latitude: Angle, longitude: Angle): [number, number] {
     const lat = latitude.getValue(Angle.Units.d),

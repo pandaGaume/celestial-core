@@ -2,6 +2,19 @@ import { SelenographicLocation } from "./selenography";
 
 /**
  * Named lunar sites in selenographic degrees, north-positive latitude and east-positive longitude. These are catalogue coordinates, not an Earth datum.
+ *
+ * Sources, read on 5 December 2026:
+ * - Apollo sites: the Lunar Module positions of the NASA page "Apollo Landing Site Coordinates",
+ *   https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_sites.html, planetocentric in the Mean Earth/Polar Axis
+ *   frame of the DE421 ephemeris, measured on Lunar Reconnaissance Orbiter images.
+ * - Other names: the centre coordinates of the IAU Gazetteer of Planetary Nomenclature,
+ *   https://planetarynames.wr.usgs.gov, kept by the U.S. Geological Survey. It is the official list of lunar
+ *   names, but it is not published by a space agency. Some property names differ from the official names:
+ *   MareSereniatis is Mare Serenitatis, VallisSnelius is Vallis Snellius, VallisAlpina is Vallis Alpes,
+ *   MalabertCrater is the crater Malapert, ShackletonCrater is Shackleton and InaCaldera is Ina.
+ *
+ * Every place has a published source: AristarPlateau and GruithuisenDomes were removed, since no source gives
+ * their coordinates.
  */
 export class MoonKnownPlaces {
     // ── Apollo Landing Sites ──
@@ -10,22 +23,22 @@ export class MoonKnownPlaces {
      */
     public static ApolloLandingSites = {
         /** Apollo11 selenographic location; latitude and east-positive longitude are degrees. */
-        Apollo11: new SelenographicLocation(0.6744, 23.4731), // Sea of Tranquility
+        Apollo11: new SelenographicLocation(0.67416, 23.47314), // Sea of Tranquility
 
         /** Apollo12 selenographic location; latitude and east-positive longitude are degrees. */
         Apollo12: new SelenographicLocation(-3.0128, -23.4219), // Ocean of Storms
 
         /** Apollo14 selenographic location; latitude and east-positive longitude are degrees. */
-        Apollo14: new SelenographicLocation(-3.6453, -17.4714), // Fra Mauro
+        Apollo14: new SelenographicLocation(-3.64589, -17.47194), // Fra Mauro
 
         /** Apollo15 selenographic location; latitude and east-positive longitude are degrees. */
-        Apollo15: new SelenographicLocation(26.1322, 3.6339), // Hadley–Apennine
+        Apollo15: new SelenographicLocation(26.13239, 3.6333), // Hadley–Apennine
 
         /** Apollo16 selenographic location; latitude and east-positive longitude are degrees. */
-        Apollo16: new SelenographicLocation(-8.9734, 15.4986), // Descartes Highlands
+        Apollo16: new SelenographicLocation(-8.9734, 15.5011), // Descartes Highlands
 
         /** Apollo17 selenographic location; latitude and east-positive longitude are degrees. */
-        Apollo17: new SelenographicLocation(20.1908, 30.7653), // Taurus–Littrow
+        Apollo17: new SelenographicLocation(20.1911, 30.7723), // Taurus–Littrow
     };
 
     // ── Major Craters ──
@@ -34,7 +47,7 @@ export class MoonKnownPlaces {
      */
     public static Craters = {
         /** Tycho selenographic location; latitude and east-positive longitude are degrees. */
-        Tycho: new SelenographicLocation(-43.31, -11.36), // Prominent ray crater
+        Tycho: new SelenographicLocation(-43.3, -11.22), // Prominent ray crater
 
         /** Copernicus selenographic location; latitude and east-positive longitude are degrees. */
         Copernicus: new SelenographicLocation(9.62, -20.08), // Large impact crater
@@ -49,34 +62,34 @@ export class MoonKnownPlaces {
         Plato: new SelenographicLocation(51.62, -9.38), // Dark-floored crater near Mare Imbrium
 
         /** Clavius selenographic location; latitude and east-positive longitude are degrees. */
-        Clavius: new SelenographicLocation(-58.41, -14.05), // One of the largest craters
+        Clavius: new SelenographicLocation(-58.62, -14.73), // One of the largest craters
 
         /** Grimaldi selenographic location; latitude and east-positive longitude are degrees. */
-        Grimaldi: new SelenographicLocation(-5.2, -68.36), // Dark-floored basin
+        Grimaldi: new SelenographicLocation(-5.38, -68.36), // Dark-floored basin
 
         /** Theophilus selenographic location; latitude and east-positive longitude are degrees. */
-        Theophilus: new SelenographicLocation(-11.4, 26.28), // Terraced walls crater
+        Theophilus: new SelenographicLocation(-11.45, 26.28), // Terraced walls crater
 
         /** Eratosthenes selenographic location; latitude and east-positive longitude are degrees. */
         Eratosthenes: new SelenographicLocation(14.47, -11.32), // South of Mare Imbrium
 
         /** Archimedes selenographic location; latitude and east-positive longitude are degrees. */
-        Archimedes: new SelenographicLocation(29.72, -4.04), // Flooded crater in Mare Imbrium
+        Archimedes: new SelenographicLocation(29.72, -3.99), // Flooded crater in Mare Imbrium
 
         /** Ptolemaeus selenographic location; latitude and east-positive longitude are degrees. */
-        Ptolemaeus: new SelenographicLocation(-9.21, -1.83), // Large walled plain
+        Ptolemaeus: new SelenographicLocation(-9.16, -1.84), // Large walled plain
 
         /** Alphonsus selenographic location; latitude and east-positive longitude are degrees. */
-        Alphonsus: new SelenographicLocation(-13.39, -2.98), // Central peak crater
+        Alphonsus: new SelenographicLocation(-13.39, -2.85), // Central peak crater
 
         /** Arzachel selenographic location; latitude and east-positive longitude are degrees. */
-        Arzachel: new SelenographicLocation(-18.21, -1.88), // Well-preserved crater
+        Arzachel: new SelenographicLocation(-18.26, -1.93), // Well-preserved crater
 
         /** Langrenus selenographic location; latitude and east-positive longitude are degrees. */
-        Langrenus: new SelenographicLocation(-8.86, 60.97), // Eastern limb crater
+        Langrenus: new SelenographicLocation(-8.86, 61.04), // Eastern limb crater
 
         /** Petavius selenographic location; latitude and east-positive longitude are degrees. */
-        Petavius: new SelenographicLocation(-25.3, 60.4), // Large crater with rille
+        Petavius: new SelenographicLocation(-25.39, 60.78), // Large crater with rille
     };
 
     // ── Maria (Lunar Seas) ──
@@ -85,40 +98,40 @@ export class MoonKnownPlaces {
      */
     public static Maria = {
         /** MareTranquillitatis selenographic location; latitude and east-positive longitude are degrees. */
-        MareTranquillitatis: new SelenographicLocation(8.5, 31.4), // Sea of Tranquility
+        MareTranquillitatis: new SelenographicLocation(8.35, 30.83), // Sea of Tranquility
 
         /** MareSereniatis selenographic location; latitude and east-positive longitude are degrees. */
-        MareSereniatis: new SelenographicLocation(28.0, 17.5), // Sea of Serenity
+        MareSereniatis: new SelenographicLocation(27.29, 18.36), // Sea of Serenity
 
         /** MareImbrium selenographic location; latitude and east-positive longitude are degrees. */
-        MareImbrium: new SelenographicLocation(32.8, -15.6), // Sea of Showers
+        MareImbrium: new SelenographicLocation(34.72, -14.91), // Sea of Showers
 
         /** MareCrisium selenographic location; latitude and east-positive longitude are degrees. */
-        MareCrisium: new SelenographicLocation(17.0, 59.1), // Sea of Crises
+        MareCrisium: new SelenographicLocation(16.18, 59.1), // Sea of Crises
 
         /** MareFecunditatis selenographic location; latitude and east-positive longitude are degrees. */
-        MareFecunditatis: new SelenographicLocation(-7.8, 51.3), // Sea of Fertility
+        MareFecunditatis: new SelenographicLocation(-7.83, 53.67), // Sea of Fertility
 
         /** MareNectaris selenographic location; latitude and east-positive longitude are degrees. */
-        MareNectaris: new SelenographicLocation(-15.2, 35.5), // Sea of Nectar
+        MareNectaris: new SelenographicLocation(-15.19, 34.6), // Sea of Nectar
 
         /** MareHumorum selenographic location; latitude and east-positive longitude are degrees. */
-        MareHumorum: new SelenographicLocation(-24.4, -38.6), // Sea of Moisture
+        MareHumorum: new SelenographicLocation(-24.48, -38.57), // Sea of Moisture
 
         /** MareNubium selenographic location; latitude and east-positive longitude are degrees. */
-        MareNubium: new SelenographicLocation(-21.3, -16.6), // Sea of Clouds
+        MareNubium: new SelenographicLocation(-20.59, -17.29), // Sea of Clouds
 
         /** OceanusProcellarum selenographic location; latitude and east-positive longitude are degrees. */
-        OceanusProcellarum: new SelenographicLocation(18.4, -57.4), // Ocean of Storms
+        OceanusProcellarum: new SelenographicLocation(20.67, -56.68), // Ocean of Storms
 
         /** MareFrigoris selenographic location; latitude and east-positive longitude are degrees. */
-        MareFrigoris: new SelenographicLocation(56.0, 1.4), // Sea of Cold
+        MareFrigoris: new SelenographicLocation(57.59, -0.01), // Sea of Cold
 
         /** MareMarginis selenographic location; latitude and east-positive longitude are degrees. */
-        MareMarginis: new SelenographicLocation(13.3, 86.1), // Sea of the Edge
+        MareMarginis: new SelenographicLocation(12.7, 86.52), // Sea of the Edge
 
         /** MareVaporum selenographic location; latitude and east-positive longitude are degrees. */
-        MareVaporum: new SelenographicLocation(13.3, 3.6), // Sea of Vapors
+        MareVaporum: new SelenographicLocation(13.2, 4.09), // Sea of Vapors
     };
 
     // ── Mountains and Ranges ──
@@ -127,34 +140,34 @@ export class MoonKnownPlaces {
      */
     public static Mountains = {
         /** MontesApenninus selenographic location; latitude and east-positive longitude are degrees. */
-        MontesApenninus: new SelenographicLocation(18.9, -3.7), // Apennine Mountains
+        MontesApenninus: new SelenographicLocation(19.87, 0.03), // Apennine Mountains
 
         /** MontesAlpes selenographic location; latitude and east-positive longitude are degrees. */
-        MontesAlpes: new SelenographicLocation(46.4, -0.8), // Lunar Alps
+        MontesAlpes: new SelenographicLocation(48.36, -0.58), // Lunar Alps
 
         /** MontesCaucasus selenographic location; latitude and east-positive longitude are degrees. */
-        MontesCaucasus: new SelenographicLocation(38.4, 10.0), // Caucasus Mountains
+        MontesCaucasus: new SelenographicLocation(37.52, 9.93), // Caucasus Mountains
 
         /** MontesJura selenographic location; latitude and east-positive longitude are degrees. */
-        MontesJura: new SelenographicLocation(47.1, -34.0), // Jura Mountains
+        MontesJura: new SelenographicLocation(47.49, -36.11), // Jura Mountains
 
         /** MontesCarpatus selenographic location; latitude and east-positive longitude are degrees. */
-        MontesCarpatus: new SelenographicLocation(14.5, -24.4), // Carpathian Mountains
+        MontesCarpatus: new SelenographicLocation(14.57, -23.62), // Carpathian Mountains
 
         /** MonsPiton selenographic location; latitude and east-positive longitude are degrees. */
-        MonsPiton: new SelenographicLocation(40.6, -1.1), // Isolated peak in Mare Imbrium
+        MonsPiton: new SelenographicLocation(40.72, -0.92), // Isolated peak in Mare Imbrium
 
         /** MonsHuygens selenographic location; latitude and east-positive longitude are degrees. */
-        MonsHuygens: new SelenographicLocation(19.9, -2.9), // Tallest lunar mountain (~5500m)
+        MonsHuygens: new SelenographicLocation(19.92, -2.86), // Tallest lunar mountain (~5500m)
 
         /** MonsHadley selenographic location; latitude and east-positive longitude are degrees. */
-        MonsHadley: new SelenographicLocation(26.5, 4.7), // Near Apollo 15 site
+        MonsHadley: new SelenographicLocation(26.69, 4.12), // Near Apollo 15 site
 
         /** MonsBradley selenographic location; latitude and east-positive longitude are degrees. */
-        MonsBradley: new SelenographicLocation(22.0, 1.0), // Apennine range
+        MonsBradley: new SelenographicLocation(21.73, 0.38), // Apennine range
 
         /** MontesRook selenographic location; latitude and east-positive longitude are degrees. */
-        MontesRook: new SelenographicLocation(-20.6, -82.5), // Orientale basin ring
+        MontesRook: new SelenographicLocation(-19.49, -94.95), // Orientale basin ring
     };
 
     // ── Rilles and Valleys ──
@@ -163,22 +176,22 @@ export class MoonKnownPlaces {
      */
     public static RillesAndValleys = {
         /** RimaHadley selenographic location; latitude and east-positive longitude are degrees. */
-        RimaHadley: new SelenographicLocation(25.0, 3.0), // Sinuous rille, Apollo 15
+        RimaHadley: new SelenographicLocation(25.72, 3.15), // Sinuous rille, Apollo 15
 
         /** VallisSnelius selenographic location; latitude and east-positive longitude are degrees. */
-        VallisSnelius: new SelenographicLocation(-31.1, 56.0), // Linear valley
+        VallisSnelius: new SelenographicLocation(-30.93, 57.84), // Linear valley
 
         /** VallisAlpina selenographic location; latitude and east-positive longitude are degrees. */
-        VallisAlpina: new SelenographicLocation(48.5, 3.2), // Alpine Valley cutting through Montes Alpes
+        VallisAlpina: new SelenographicLocation(49.21, 3.63), // Alpine Valley cutting through Montes Alpes
 
         /** VallisSchroteri selenographic location; latitude and east-positive longitude are degrees. */
-        VallisSchroteri: new SelenographicLocation(26.2, -50.8), // Schröter's Valley, largest sinuous rille
+        VallisSchroteri: new SelenographicLocation(26.16, -51.58), // Schröter's Valley, largest sinuous rille
 
         /** RimaAriadaeus selenographic location; latitude and east-positive longitude are degrees. */
-        RimaAriadaeus: new SelenographicLocation(6.4, 14.0), // Linear rille
+        RimaAriadaeus: new SelenographicLocation(6.48, 13.44), // Linear rille
 
         /** RimaHyginus selenographic location; latitude and east-positive longitude are degrees. */
-        RimaHyginus: new SelenographicLocation(7.8, 6.3), // Rille with central crater
+        RimaHyginus: new SelenographicLocation(7.62, 6.77), // Rille with central crater
     };
 
     // ── Exploration Candidates (Artemis / Future) ──
@@ -187,21 +200,15 @@ export class MoonKnownPlaces {
      */
     public static ExplorationCandidates = {
         /** ShackletonCrater selenographic location; latitude and east-positive longitude are degrees. */
-        ShackletonCrater: new SelenographicLocation(-89.67, 0.0), // South pole, permanently shadowed
+        ShackletonCrater: new SelenographicLocation(-89.67, 129.78), // South pole, permanently shadowed
 
         /** MalabertCrater selenographic location; latitude and east-positive longitude are degrees. */
-        MalabertCrater: new SelenographicLocation(10.15, -20.73), // Potential landing site
-
-        /** AristarPlateau selenographic location; latitude and east-positive longitude are degrees. */
-        AristarPlateau: new SelenographicLocation(25.5, -51.0), // Aristarchus Plateau
-
-        /** GruithuisenDomes selenographic location; latitude and east-positive longitude are degrees. */
-        GruithuisenDomes: new SelenographicLocation(36.3, -40.0), // Volcanic domes
+        MalabertCrater: new SelenographicLocation(-85, 11.4), // Potential landing site
 
         /** ReinerGamma selenographic location; latitude and east-positive longitude are degrees. */
-        ReinerGamma: new SelenographicLocation(7.5, -59.0), // Magnetic anomaly swirl
+        ReinerGamma: new SelenographicLocation(7.39, -58.96), // Magnetic anomaly swirl
 
         /** InaCaldera selenographic location; latitude and east-positive longitude are degrees. */
-        InaCaldera: new SelenographicLocation(18.65, 5.3), // Irregular mare patch (recent volcanism?)
+        InaCaldera: new SelenographicLocation(18.66, 5.3), // Irregular mare patch (recent volcanism?)
     };
 }

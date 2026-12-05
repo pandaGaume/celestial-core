@@ -7,7 +7,7 @@ export interface IMoonTimes {
 }
 import { JulianDate } from "./time";
 export { JulianDate } from "./time";
-import { Scalar, Angle, Length } from "quantia";
+import { Scalar, Angle, Length } from "@spacexr/quantia";
 
 /**
  * Earth observer horizon coordinates. Azimuth and altitudeRadians are radians; azimuthRadians starts at south and increases toward west. The optional lunar distanceMetres is metres, not the metre convention of ephemeris position vectors.

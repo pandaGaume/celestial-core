@@ -1,4 +1,4 @@
-import { Angle } from "quantia";
+import { Angle } from "@spacexr/quantia";
 /** Immutable east-positive lunar latitude and longitude, stored in degrees. */
 export class SelenographicLocation {
     /** Validate and store a lunar coordinate, with no Earth datum attached. */

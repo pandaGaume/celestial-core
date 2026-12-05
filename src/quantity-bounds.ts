@@ -1,4 +1,4 @@
-import type { Quantity } from "quantia";
+import type { Quantity } from "@spacexr/quantia";
 /** Immutable descriptive bounds. Missing max means an unknown upper bound, never a zero interval. */
 export class QuantityBounds<T extends Quantity> {
     /** Independent immutable lower bound. */ public readonly min: T;
