@@ -1,3 +1,7 @@
+[![npm](https://img.shields.io/npm/v/@spacexr/celestial-core)](https://www.npmjs.com/package/@spacexr/celestial-core)
+[![CI](https://github.com/pandaGaume/celestial-core/actions/workflows/ci.yml/badge.svg)](https://github.com/pandaGaume/celestial-core/actions/workflows/ci.yml)
+[![License](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
+
 # Celestial Core
 
 The reference package for astronomical quantities and celestial bodies in TypeScript applications: catalogues, elliptic orbit geometry, approximate ephemerides, Earth observer calculations, star values, the light a star emits per wavelength band, and the atmosphere declared with each body.
