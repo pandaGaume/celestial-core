@@ -126,8 +126,33 @@ Where the NASA sources disagree:
 - **Earth.** pck00011.tpc gives the IAU radii 6378.1366 km and 6356.7519 km; the Earth Fact Sheet gives those of WGS84, 6378.137 km and 6356.752 km. WGS84 is kept, as the ellipsoid of satellite positioning.
 - **Moon.** The fact sheet gives 1738.1 km at the equator and 1736.0 km at the poles; the kernel and the JPL table give the sphere of the mean radius, 1737.4 km, which is kept.
 - **Ceres and Vesta.** pck00011.tpc gives 487.3, 487.3 and 446 km for Ceres and 289, 280 and 229 km for Vesta; the Small-Body Database gives extents of 964.4, 964.2 and 891.8 km (Nature 537, 2016) and of 569.24, 554.48 and 452.66 km (Park et al. 2025).
+- **Mercury.** The fact sheet gives a mean radius of 2439.7 km; the JPL table [Planetary Physical Parameters](https://ssd.jpl.nasa.gov/planets/phys_par.html) gives 2439.4 km. The fact sheet is kept, as for the other planets.
 
-The surface gravity of each body was not part of this check.
+### Surface gravity
+
+The surface gravity of a body is GM / R^2, where GM is its gravitational parameter and R its mean radius: the attraction at the mean radius, without the effect of the rotation. It is the "Surface gravity (mean)" of the NASA fact sheets, which the catalogue reproduces for the eight planets and the Moon to the digits they print. The value is written with four significant digits. GM was read on 5 December 2026 in the source of the mean radius: the fact sheets for the Sun and the planets, the JPL satellite table for the moons, the Small-Body Database for Ceres and Vesta. The Moon takes the GM of the JPL table, 4902.800 km^3/s^2, because its fact sheet prints three digits. `tests/fixtures/body-gravity.json` holds these GM values for the tests.
+
+The check changed these values by more than half a percent, in m/s^2:
+
+| Body    | Before | Now      |
+| ------- | ------ | -------- |
+| Phobos  | 0.0057 | 0.005773 |
+| Deimos  | 0.003  | 0.002503 |
+| Jupiter | 24.79  | 25.92    |
+| Saturn  | 10.44  | 11.19    |
+| Uranus  | 8.87   | 9.008    |
+| Miranda | 0.079  | 0.07734  |
+| Ariel   | 0.269  | 0.2492   |
+| Umbriel | 0.2    | 0.2489   |
+| Titania | 0.367  | 0.3646   |
+| Oberon  | 0.346  | 0.3541   |
+| Neptune | 11.15  | 11.27    |
+| Ceres   | 0.28   | 0.2839   |
+| Vesta   | 0.25   | 0.253    |
+
+The previous values of the giant planets are none of the three gravities their fact sheets print: mean, at the equator and at the pole, the last two with the effect of the rotation. The Earth goes from 9.807 to 9.82 m/s^2. 9.807 is the standard gravity rounded, 9.80665 m/s^2, a defined constant and not the mean gravity; the tests of the U.S. Standard Atmosphere 1976 keep 9.80665, the value of that standard. The other bodies changed by less than half a percent.
+
+The Sun Fact Sheet prints 274.0 m/s^2 at the equator, while its GM and its mean radius of 695700 km give 274.2 m/s^2; 274.0 is what GM gives at 696000 km, the solar radius of the 2009 IAU report, which pck00011.tpc lists as its former value. The catalogue keeps 274.2, consistent with its radius.
 
 ## Time and observer models
 
@@ -209,7 +234,7 @@ The star and atmosphere tests use published control values: the IAU 2015 nominal
 
 The satellite tests use Horizons geometric vectors of the 19 moons relative to the centre of their planet, in ecliptic J2000, at JD 2433282.5, 2451545.0 and 2461041.5 TDB (`tests/fixtures/horizons-satellites.json`, with the template of the request). They bound the direction of each moon seen from its planet, its distance and the height of the Horizons position above the modelled orbit plane, with wider bounds, each explained in the test, for Mimas, Enceladus, Titan, Iapetus and Triton. They also check that the spin axis of each moon stays next to the normal of its orbit, that its prime meridian stays towards its planet, that its mean motion is its rotation rate, and the conventions of the reference plane on a synthetic orbit.
 
-The radius tests read `tests/fixtures/body-radii.json`, the radii of the 31 bodies as printed in the kernels, the NASA fact sheets, the JPL satellite table and the JPL Small-Body Database. They check the mean radius of each body, and that its ellipsoid follows the rule of the section on radii: the kernel shape when its equatorial radii are equal, a sphere of the mean radius otherwise, WGS84 for the Earth.
+The radius tests read `tests/fixtures/body-radii.json`, the radii of the 31 bodies as printed in the kernels, the NASA fact sheets, the JPL satellite table and the JPL Small-Body Database. They check the mean radius of each body, and that its ellipsoid follows the rule of the section on radii: the kernel shape when its equatorial radii are equal, a sphere of the mean radius otherwise, WGS84 for the Earth. The gravity tests read `tests/fixtures/body-gravity.json`: the surface gravity of each body is GM over the square of its mean radius, to four significant digits, and agrees with the mean gravity printed by the fact sheets of the eight planets and the Moon.
 
 ### Cross-check outside NASA
 

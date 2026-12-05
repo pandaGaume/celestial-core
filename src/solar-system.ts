@@ -41,6 +41,11 @@ import { CelestialNodeType } from "./types";
  * moons; that table takes it from the 2015 report of the IAU working group, like pck00011.tpc.
  * Ceres and Vesta have no rotation model, so no kernel: their sphere has half the diameter given by the NASA JPL
  * Small-Body Database, https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html.
+ *
+ * The surface gravity is GM / R^2, R being the mean radius, with four significant digits: the attraction at the
+ * mean radius, without the effect of the rotation. It is the "Surface gravity (mean)" of the NASA fact sheets.
+ * GM, read on 5 December 2026, comes from the same source as the mean radius, except for the Moon, whose fact
+ * sheet prints three digits only and whose GM is that of the JPL table. The comment above each value gives GM.
  */
 const rawBodies: Record<string, IRawCelestialBody> = {
     Sun: {
@@ -49,7 +54,8 @@ const rawBodies: Record<string, IRawCelestialBody> = {
         // Sphere BODY10_RADII of pck00011.tpc, 695700 km, the volumetric mean radius of the NASA Sun Fact Sheet.
         ellipsoid: Ellipsoid.sphere("Sun", 695700000),
         meanRadiusKm: 695700,
-        surfaceGravity: 274,
+        // Gravity: GM 132712000000 km^3/s^2 of the NASA Sun Fact Sheet, over the mean radius squared.
+        surfaceGravity: 274.2,
         rotationModel: new RotationModel({ alpha0: 286.13, delta0: 63.87, W0: 84.176, Wdot: 14.1844 }),
         star: NominalSun,
     },
@@ -60,7 +66,8 @@ const rawBodies: Record<string, IRawCelestialBody> = {
         // (2440.5 and 2438.3 km in the NASA Mercury Fact Sheet). Mean radius: volumetric mean radius of the fact sheet.
         ellipsoid: Ellipsoid.fromAxes("Mercury", 2440530, 2438260),
         meanRadiusKm: 2439.7,
-        surfaceGravity: 3.7,
+        // Gravity: GM 22032 km^3/s^2 of the NASA Mercury Fact Sheet, over the mean radius squared.
+        surfaceGravity: 3.702,
         orbit: {
             a: 0.38709927,
             aDot: 0.00000037,
@@ -91,6 +98,7 @@ const rawBodies: Record<string, IRawCelestialBody> = {
         // Sphere BODY299_RADII of pck00011.tpc, 6051.8 km, the volumetric mean radius of the NASA Venus Fact Sheet.
         ellipsoid: Ellipsoid.sphere("Venus", 6051800),
         meanRadiusKm: 6051.8,
+        // Gravity: GM 324860 km^3/s^2 of the NASA Venus Fact Sheet, over the mean radius squared.
         surfaceGravity: 8.87,
         orbit: {
             a: 0.72333566,
@@ -116,7 +124,8 @@ const rawBodies: Record<string, IRawCelestialBody> = {
         // Mean radius: volumetric mean radius of the fact sheet.
         ellipsoid: Ellipsoid.WGS84,
         meanRadiusKm: 6371,
-        surfaceGravity: 9.807,
+        // Gravity: GM 398600 km^3/s^2 of the NASA Earth Fact Sheet, over the mean radius squared.
+        surfaceGravity: 9.82,
         orbit: {
             a: 1.00000261,
             aDot: 0.00000562,
@@ -148,7 +157,8 @@ const rawBodies: Record<string, IRawCelestialBody> = {
         // The NASA Moon Fact Sheet gives the same mean radius, and 1738.1 km equatorial, 1736.0 km polar.
         ellipsoid: Ellipsoid.sphere("Moon", 1737400),
         meanRadiusKm: 1737.4,
-        surfaceGravity: 1.622,
+        // Gravity: GM 4902.8 km^3/s^2 of the JPL satellite physical parameters, over the mean radius squared.
+        surfaceGravity: 1.624,
         parent: "Earth",
         rotationModel: new RotationModel({
             alpha0: 269.9949,
@@ -168,7 +178,8 @@ const rawBodies: Record<string, IRawCelestialBody> = {
         // Mean radius: volumetric mean radius of the NASA Mars Fact Sheet.
         ellipsoid: Mars2000,
         meanRadiusKm: 3389.5,
-        surfaceGravity: 3.721,
+        // Gravity: GM 42828 km^3/s^2 of the NASA Mars Fact Sheet, over the mean radius squared.
+        surfaceGravity: 3.728,
         orbit: {
             a: 1.52371034,
             aDot: 0.00001847,
@@ -208,7 +219,8 @@ const rawBodies: Record<string, IRawCelestialBody> = {
         // The ellipsoid is a sphere of the mean radius of the JPL satellite physical parameters.
         ellipsoid: Ellipsoid.sphere("Phobos", 11080),
         meanRadiusKm: 11.08,
-        surfaceGravity: 0.0057,
+        // Gravity: GM 0.0007087 km^3/s^2 of the JPL satellite physical parameters, over the mean radius squared.
+        surfaceGravity: 0.005773,
         parent: "Mars",
         // JPL mean elements, row Phobos: ephemeris MAR099, Laplace plane, pole R.A. 317.7, Dec. 52.9, P 0.3187 d.
         // The periods of the row have two digits, so three rates come from the kernel pck00010.tpc. The node
@@ -242,7 +254,8 @@ const rawBodies: Record<string, IRawCelestialBody> = {
         // The ellipsoid is a sphere of the mean radius of the JPL satellite physical parameters.
         ellipsoid: Ellipsoid.sphere("Deimos", 6200),
         meanRadiusKm: 6.2,
-        surfaceGravity: 0.003,
+        // Gravity: GM 0.0000962 km^3/s^2 of the JPL satellite physical parameters, over the mean radius squared.
+        surfaceGravity: 0.002503,
         parent: "Mars",
         // JPL mean elements, row Deimos: ephemeris MAR099, Laplace plane, pole R.A. 316.6, Dec. 53.5, P 1.2625 d.
         // The node follows the kernel angle M3 (-662.965275 degrees per century, 54.3 years), which the Horizons
@@ -273,7 +286,8 @@ const rawBodies: Record<string, IRawCelestialBody> = {
         // as in the NASA Jupiter Fact Sheet. Mean radius: volumetric mean radius of the fact sheet.
         ellipsoid: Ellipsoid.fromAxes("Jupiter", 71492000, 66854000),
         meanRadiusKm: 69911,
-        surfaceGravity: 24.79,
+        // Gravity: GM 126687000 km^3/s^2 of the NASA Jupiter Fact Sheet, over the mean radius squared.
+        surfaceGravity: 25.92,
         orbit: {
             a: 5.202887,
             aDot: -0.00011607,
@@ -305,6 +319,7 @@ const rawBodies: Record<string, IRawCelestialBody> = {
         // The ellipsoid is a sphere of the mean radius of the JPL satellite physical parameters.
         ellipsoid: Ellipsoid.sphere("Io", 1821490),
         meanRadiusKm: 1821.49,
+        // Gravity: GM 5959.91547 km^3/s^2 of the JPL satellite physical parameters, over the mean radius squared.
         surfaceGravity: 1.796,
         parent: "Jupiter",
         // JPL mean elements, row Io: ephemeris JUP365, Laplace plane, pole R.A. 268.1, Dec. 64.5, P 1.762732 d
@@ -334,7 +349,8 @@ const rawBodies: Record<string, IRawCelestialBody> = {
         // The ellipsoid is a sphere of the mean radius of the JPL satellite physical parameters.
         ellipsoid: Ellipsoid.sphere("Europa", 1560800),
         meanRadiusKm: 1560.8,
-        surfaceGravity: 1.314,
+        // Gravity: GM 3202.7121 km^3/s^2 of the JPL satellite physical parameters, over the mean radius squared.
+        surfaceGravity: 1.315,
         parent: "Jupiter",
         // JPL mean elements, row Europa: ephemeris JUP365, Laplace plane, pole R.A. 268.1, Dec. 64.5,
         // P 3.525463 d (the period of the mean anomaly). The periapsis moves backwards: checked against Horizons.
@@ -362,6 +378,7 @@ const rawBodies: Record<string, IRawCelestialBody> = {
         // Sphere BODY503_RADII of pck00011.tpc, 2631.2 km, the mean radius of the JPL satellite physical parameters.
         ellipsoid: Ellipsoid.sphere("Ganymede", 2631200),
         meanRadiusKm: 2631.2,
+        // Gravity: GM 9887.83275 km^3/s^2 of the JPL satellite physical parameters, over the mean radius squared.
         surfaceGravity: 1.428,
         parent: "Jupiter",
         // JPL mean elements, row Ganymede: ephemeris JUP365, Laplace plane, pole R.A. 268.2, Dec. 64.6,
@@ -390,7 +407,8 @@ const rawBodies: Record<string, IRawCelestialBody> = {
         // Sphere BODY504_RADII of pck00011.tpc, 2410.3 km, the mean radius of the JPL satellite physical parameters.
         ellipsoid: Ellipsoid.sphere("Callisto", 2410300),
         meanRadiusKm: 2410.3,
-        surfaceGravity: 1.235,
+        // Gravity: GM 7179.2834 km^3/s^2 of the JPL satellite physical parameters, over the mean radius squared.
+        surfaceGravity: 1.236,
         parent: "Jupiter",
         // JPL mean elements, row Callisto: ephemeris JUP365, Laplace plane, pole R.A. 268.7, Dec. 64.8,
         // P 16.690440 d (the period of the mean anomaly). The periapsis moves forwards: checked against Horizons.
@@ -419,7 +437,8 @@ const rawBodies: Record<string, IRawCelestialBody> = {
         // as in the NASA Saturn Fact Sheet. Mean radius: volumetric mean radius of the fact sheet.
         ellipsoid: Ellipsoid.fromAxes("Saturn", 60268000, 54364000),
         meanRadiusKm: 58232,
-        surfaceGravity: 10.44,
+        // Gravity: GM 37931000 km^3/s^2 of the NASA Saturn Fact Sheet, over the mean radius squared.
+        surfaceGravity: 11.19,
         orbit: {
             a: 9.53667594,
             aDot: -0.0012506,
@@ -450,7 +469,8 @@ const rawBodies: Record<string, IRawCelestialBody> = {
         // The ellipsoid is a sphere of the mean radius of the JPL satellite physical parameters.
         ellipsoid: Ellipsoid.sphere("Mimas", 198200),
         meanRadiusKm: 198.2,
-        surfaceGravity: 0.064,
+        // Gravity: GM 2.50349 km^3/s^2 of the JPL satellite physical parameters, over the mean radius squared.
+        surfaceGravity: 0.06373,
         parent: "Saturn",
         // JPL mean elements, row Mimas: ephemeris SAT441, Laplace plane, pole R.A. 40.6, Dec. 83.5, P 0.942422 d.
         // The node of the row, 66.2 degrees, is contradicted by Horizons (173.2 at J2000): the catalogue takes
@@ -482,7 +502,8 @@ const rawBodies: Record<string, IRawCelestialBody> = {
         // The ellipsoid is a sphere of the mean radius of the JPL satellite physical parameters.
         ellipsoid: Ellipsoid.sphere("Enceladus", 252100),
         meanRadiusKm: 252.1,
-        surfaceGravity: 0.113,
+        // Gravity: GM 7.21037 km^3/s^2 of the JPL satellite physical parameters, over the mean radius squared.
+        surfaceGravity: 0.1135,
         parent: "Saturn",
         // JPL mean elements, row Enceladus: ephemeris SAT441, Laplace plane, pole R.A. 40.6, Dec. 83.5,
         // P 1.370218 d. The periapsis moves forwards: checked against Horizons.
@@ -510,7 +531,8 @@ const rawBodies: Record<string, IRawCelestialBody> = {
         // The ellipsoid is a sphere of the mean radius of the JPL satellite physical parameters.
         ellipsoid: Ellipsoid.sphere("Tethys", 531100),
         meanRadiusKm: 531.1,
-        surfaceGravity: 0.146,
+        // Gravity: GM 41.21353 km^3/s^2 of the JPL satellite physical parameters, over the mean radius squared.
+        surfaceGravity: 0.1461,
         parent: "Saturn",
         // JPL mean elements, row Tethys: ephemeris SAT441, Laplace plane, pole R.A. 40.6, Dec. 83.5, P 1.887802 d.
         // The mean longitude of the row (node + w + M = 248.3 degrees) is contradicted by Horizons (187.0 at
@@ -543,6 +565,7 @@ const rawBodies: Record<string, IRawCelestialBody> = {
         // The ellipsoid is a sphere of the mean radius of the JPL satellite physical parameters.
         ellipsoid: Ellipsoid.sphere("Dione", 561400),
         meanRadiusKm: 561.4,
+        // Gravity: GM 73.11607 km^3/s^2 of the JPL satellite physical parameters, over the mean radius squared.
         surfaceGravity: 0.232,
         parent: "Saturn",
         // JPL mean elements, row Dione: ephemeris SAT441, Laplace plane, pole R.A. 40.6, Dec. 83.5, P 2.736916 d.
@@ -575,7 +598,8 @@ const rawBodies: Record<string, IRawCelestialBody> = {
         // The ellipsoid is a sphere of the mean radius of the JPL satellite physical parameters.
         ellipsoid: Ellipsoid.sphere("Rhea", 763500),
         meanRadiusKm: 763.5,
-        surfaceGravity: 0.264,
+        // Gravity: GM 153.94175 km^3/s^2 of the JPL satellite physical parameters, over the mean radius squared.
+        surfaceGravity: 0.2641,
         parent: "Saturn",
         // JPL mean elements, row Rhea: ephemeris SAT441, Laplace plane, pole R.A. 40.6, Dec. 83.5, P 4.517503 d.
         // Horizons contradicts two values of the row. The node, 133.7 degrees, against 344.1 at J2000: the
@@ -610,7 +634,8 @@ const rawBodies: Record<string, IRawCelestialBody> = {
         // The ellipsoid is a sphere of the mean radius of the JPL satellite physical parameters.
         ellipsoid: Ellipsoid.sphere("Titan", 2574760),
         meanRadiusKm: 2574.76,
-        surfaceGravity: 1.352,
+        // Gravity: GM 8978.1371 km^3/s^2 of the JPL satellite physical parameters, over the mean radius squared.
+        surfaceGravity: 1.354,
         parent: "Saturn",
         // JPL mean elements, row Titan: ephemeris SAT441, Laplace plane, pole R.A. 36.4, Dec. 84.0, P 15.945448 d.
         // The mean longitude of the row (node + w + M = 168.6 degrees) is contradicted by Horizons (12.6 at
@@ -635,7 +660,8 @@ const rawBodies: Record<string, IRawCelestialBody> = {
         // Mean radius: the JPL satellite physical parameters.
         ellipsoid: Ellipsoid.fromAxes("Iapetus", 745700, 712100),
         meanRadiusKm: 734.3,
-        surfaceGravity: 0.223,
+        // Gravity: GM 120.51511 km^3/s^2 of the JPL satellite physical parameters, over the mean radius squared.
+        surfaceGravity: 0.2235,
         parent: "Saturn",
         // JPL mean elements, row Iapetus: ephemeris SAT441, Laplace plane, pole R.A. 288.7, Dec. 78.9,
         // P 79.331002 d. The mean longitude of the row (node + w + M = 55.8 degrees) is contradicted by Horizons
@@ -667,7 +693,8 @@ const rawBodies: Record<string, IRawCelestialBody> = {
         // as in the NASA Uranus Fact Sheet. Mean radius: volumetric mean radius of the fact sheet.
         ellipsoid: Ellipsoid.fromAxes("Uranus", 25559000, 24973000),
         meanRadiusKm: 25362,
-        surfaceGravity: 8.87,
+        // Gravity: GM 5794000 km^3/s^2 of the NASA Uranus Fact Sheet, over the mean radius squared.
+        surfaceGravity: 9.008,
         orbit: {
             a: 19.18916464,
             aDot: -0.00196176,
@@ -691,7 +718,8 @@ const rawBodies: Record<string, IRawCelestialBody> = {
         // The ellipsoid is a sphere of the mean radius of the JPL satellite physical parameters.
         ellipsoid: Ellipsoid.sphere("Miranda", 235800),
         meanRadiusKm: 235.8,
-        surfaceGravity: 0.079,
+        // Gravity: GM 4.3 km^3/s^2 of the JPL satellite physical parameters, over the mean radius squared.
+        surfaceGravity: 0.07734,
         parent: "Uranus",
         // The moons of Uranus revolve the way the planet spins, which is retrograde about its IAU north pole
         // (negative prime-meridian rates in the NASA kernel pck00011.tpc, synchronous rotation in the NASA
@@ -724,7 +752,8 @@ const rawBodies: Record<string, IRawCelestialBody> = {
         // The ellipsoid is a sphere of the mean radius of the JPL satellite physical parameters.
         ellipsoid: Ellipsoid.sphere("Ariel", 578900),
         meanRadiusKm: 578.9,
-        surfaceGravity: 0.269,
+        // Gravity: GM 83.5 km^3/s^2 of the JPL satellite physical parameters, over the mean radius squared.
+        surfaceGravity: 0.2492,
         parent: "Uranus",
         // JPL mean elements, row Ariel: ephemeris URA182, equatorial (pole as for Miranda), P 2.520379 d.
         // The precession of the periapsis is left out: with an eccentricity of 0.001, Horizons does not settle
@@ -747,7 +776,8 @@ const rawBodies: Record<string, IRawCelestialBody> = {
         // Sphere BODY702_RADII of pck00011.tpc, 584.7 km, the mean radius of the JPL satellite physical parameters.
         ellipsoid: Ellipsoid.sphere("Umbriel", 584700),
         meanRadiusKm: 584.7,
-        surfaceGravity: 0.2,
+        // Gravity: GM 85.1 km^3/s^2 of the JPL satellite physical parameters, over the mean radius squared.
+        surfaceGravity: 0.2489,
         parent: "Uranus",
         // JPL mean elements, row Umbriel: ephemeris URA182, equatorial (pole as for Miranda), P 4.144177 d.
         // The periapsis moves forwards: checked against Horizons.
@@ -773,7 +803,8 @@ const rawBodies: Record<string, IRawCelestialBody> = {
         // Sphere BODY703_RADII of pck00011.tpc, 788.9 km, the mean radius of the JPL satellite physical parameters.
         ellipsoid: Ellipsoid.sphere("Titania", 788900),
         meanRadiusKm: 788.9,
-        surfaceGravity: 0.367,
+        // Gravity: GM 226.9 km^3/s^2 of the JPL satellite physical parameters, over the mean radius squared.
+        surfaceGravity: 0.3646,
         parent: "Uranus",
         // JPL mean elements, row Titania: ephemeris URA182, equatorial (pole as for Miranda), P 8.705869 d.
         // The periapsis moves forwards: checked against Horizons.
@@ -799,7 +830,8 @@ const rawBodies: Record<string, IRawCelestialBody> = {
         // Sphere BODY704_RADII of pck00011.tpc, 761.4 km, the mean radius of the JPL satellite physical parameters.
         ellipsoid: Ellipsoid.sphere("Oberon", 761400),
         meanRadiusKm: 761.4,
-        surfaceGravity: 0.346,
+        // Gravity: GM 205.3 km^3/s^2 of the JPL satellite physical parameters, over the mean radius squared.
+        surfaceGravity: 0.3541,
         parent: "Uranus",
         // JPL mean elements, row Oberon: ephemeris URA182, equatorial (pole as for Miranda), P 13.463237 d.
         // The precession of the periapsis is left out: with an eccentricity of 0.002, Horizons does not settle
@@ -823,7 +855,8 @@ const rawBodies: Record<string, IRawCelestialBody> = {
         // as in the NASA Neptune Fact Sheet. Mean radius: volumetric mean radius of the fact sheet.
         ellipsoid: Ellipsoid.fromAxes("Neptune", 24764000, 24341000),
         meanRadiusKm: 24622,
-        surfaceGravity: 11.15,
+        // Gravity: GM 6835100 km^3/s^2 of the NASA Neptune Fact Sheet, over the mean radius squared.
+        surfaceGravity: 11.27,
         orbit: {
             a: 30.06992276,
             aDot: 0.00026291,
@@ -853,7 +886,8 @@ const rawBodies: Record<string, IRawCelestialBody> = {
         // The NASA Neptunian Satellite Fact Sheet gives 1353.4 km.
         ellipsoid: Ellipsoid.sphere("Triton", 1352600),
         meanRadiusKm: 1352.6,
-        surfaceGravity: 0.779,
+        // Gravity: GM 1428.49546 km^3/s^2 of the JPL satellite physical parameters, over the mean radius squared.
+        surfaceGravity: 0.7808,
         parent: "Neptune",
         // JPL mean elements, row Triton: ephemeris NEP098, "with respect to the planet's equatorial plane",
         // P 5.8792 d. The orbit is retrograde (marked R in the NASA Neptunian Satellite Fact Sheet, which gives
@@ -881,7 +915,8 @@ const rawBodies: Record<string, IRawCelestialBody> = {
         // 964.2 and 891.8 km (Nature 537, 2016): the ellipsoid is a sphere of half its diameter, 939.4 km.
         ellipsoid: Ellipsoid.sphere("Ceres", 469700),
         meanRadiusKm: 469.7,
-        surfaceGravity: 0.28,
+        // Gravity: GM 62.6284 km^3/s^2 of the JPL Small-Body Database, over the mean radius squared.
+        surfaceGravity: 0.2839,
     },
     Vesta: {
         name: "Vesta",
@@ -890,7 +925,8 @@ const rawBodies: Record<string, IRawCelestialBody> = {
         // 554.48 and 452.66 km (Park et al. 2025): the ellipsoid is a sphere of half its diameter, 522.77 km.
         ellipsoid: Ellipsoid.sphere("Vesta", 261385),
         meanRadiusKm: 261.385,
-        surfaceGravity: 0.25,
+        // Gravity: GM 17.2882844 km^3/s^2 of the JPL Small-Body Database, over the mean radius squared.
+        surfaceGravity: 0.253,
     },
 };
 
