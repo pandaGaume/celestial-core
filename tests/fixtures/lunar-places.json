@@ -7,8 +7,7 @@
     "notes": [
         "Latitude north positive and longitude east positive, in degrees.",
         "nssdcApolloSites: Lunar Module positions, planetocentric, Mean Earth/Polar Axis frame of DE421.",
-        "iauGazetteer: centre coordinates of the IAU Gazetteer of Planetary Nomenclature, kept by the USGS; not a space agency source.",
-        "unsourced: catalogue places with no official name, hence no published coordinates."
+        "iauGazetteer: centre coordinates of the IAU Gazetteer of Planetary Nomenclature, kept by the USGS; not a space agency source."
     ],
     "places": {
         "ApolloLandingSites": {
@@ -341,11 +340,5 @@
                 "source": "iauGazetteer"
             }
         }
-    },
-    "unsourced": {
-        "ExplorationCandidates": [
-            "AristarPlateau",
-            "GruithuisenDomes"
-        ]
     }
 }

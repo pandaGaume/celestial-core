@@ -12,8 +12,9 @@ import { SelenographicLocation } from "./selenography";
  *   names, but it is not published by a space agency. Some property names differ from the official names:
  *   MareSereniatis is Mare Serenitatis, VallisSnelius is Vallis Snellius, VallisAlpina is Vallis Alpes,
  *   MalabertCrater is the crater Malapert, ShackletonCrater is Shackleton and InaCaldera is Ina.
- * - AristarPlateau and GruithuisenDomes have no official name in the gazetteer, so no source gives their
- *   coordinates; they are kept as they were.
+ *
+ * Every place has a published source: AristarPlateau and GruithuisenDomes were removed, since no source gives
+ * their coordinates.
  */
 export class MoonKnownPlaces {
     // ── Apollo Landing Sites ──
@@ -203,12 +204,6 @@ export class MoonKnownPlaces {
 
         /** MalabertCrater selenographic location; latitude and east-positive longitude are degrees. */
         MalabertCrater: new SelenographicLocation(-85, 11.4), // Potential landing site
-
-        /** AristarPlateau selenographic location; latitude and east-positive longitude are degrees. */
-        AristarPlateau: new SelenographicLocation(25.5, -51.0), // Aristarchus Plateau
-
-        /** GruithuisenDomes selenographic location; latitude and east-positive longitude are degrees. */
-        GruithuisenDomes: new SelenographicLocation(36.3, -40.0), // Volcanic domes
 
         /** ReinerGamma selenographic location; latitude and east-positive longitude are degrees. */
         ReinerGamma: new SelenographicLocation(7.39, -58.96), // Magnetic anomaly swirl

@@ -12,7 +12,6 @@ interface IPublishedPlace {
 
 const published = JSON.parse(readFileSync(new URL("./fixtures/lunar-places.json", import.meta.url), "utf8")) as {
     places: Record<string, Record<string, IPublishedPlace>>;
-    unsourced: Record<string, string[]>;
 };
 
 /** The groups of places of the catalogue, by group name. */
@@ -31,10 +30,8 @@ describe("lunar places of the catalogue", () => {
             }
         expect(checked).toBe(53);
     });
-    it("lists every place of the catalogue, with or without a source", () => {
-        for (const group of groupNames) {
-            const listed = [...Object.keys(published.places[group] ?? {}), ...(published.unsourced[group] ?? [])];
-            expect(listed.sort(), group).toEqual(Object.keys(groups[group]).sort());
-        }
+    it("holds no place without a published source", () => {
+        for (const group of groupNames)
+            expect(Object.keys(groups[group]).sort(), group).toEqual(Object.keys(published.places[group]).sort());
     });
 });
