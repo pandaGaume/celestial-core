@@ -17,7 +17,7 @@ The package says what the air of a body is made of. It holds no optical coeffici
 
     npm install @spacexr/celestial-core
 
-Quantities come from the npm dependency @spacexr/quantia@0.1.0 and ellipsoids from @spacexr/geodesy@0.4.0, both pinned to an exact version.
+Quantities come from the npm dependency @spacexr/quantia@0.1.1 and ellipsoids from @spacexr/geodesy@0.4.0, both pinned to an exact version.
 
 ## API
 
