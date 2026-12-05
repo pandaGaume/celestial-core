@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { Length } from "quantia";
+import { Length } from "@spacexr/quantia";
 import {
     JulianDate,
     RotationModel,

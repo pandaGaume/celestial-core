@@ -1,4 +1,4 @@
-import { Angle, Length } from "quantia";
+import { Angle, Length } from "@spacexr/quantia";
 import { blackbodyBandIrradiances } from "./blackbody";
 import { eclipticToBodyFixed } from "./body-frame";
 import { computeBodiesEphemeris, type IEphemerisOptions } from "./ephemeris";

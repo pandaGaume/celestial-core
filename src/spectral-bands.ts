@@ -1,4 +1,4 @@
-import { Length } from "quantia";
+import { Length } from "@spacexr/quantia";
 
 /**
  * One wavelength band. All values are nanometres. A band is sampled at its centre:

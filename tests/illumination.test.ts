@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { Angle, Length, Temperature } from "quantia";
+import { Angle, Length, Temperature } from "@spacexr/quantia";
 import {
     EarthObserver,
     JulianDate,

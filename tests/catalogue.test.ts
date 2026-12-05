@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { Ellipsoid } from "@spacexr/geodesy";
-import { Acceleration, Length } from "quantia";
+import { Acceleration, Length } from "@spacexr/quantia";
 import {
     SolarSystemBodies,
     computeSolarSystemEphemeris,

@@ -1,4 +1,4 @@
-import { Angle, Length } from "quantia";
+import { Angle, Length } from "@spacexr/quantia";
 /** Angular radius of a spherical luminous disc from an external observer; no artistic size multiplier. */
 export function apparentAngularRadius(radius: Length, distance: Length): Angle {
     const r = radius.getValue(Length.Units.m),

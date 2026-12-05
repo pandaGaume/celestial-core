@@ -7,7 +7,7 @@ import { Mars2000 } from "./reference-ellipsoids";
 import { AirlessAtmosphere, EarthStandardAtmosphere, MarsMeanAtmosphere } from "./body-atmospheres";
 import { NominalSun } from "./star";
 import type { IRawCelestialBody, ICelestialBodyDescriptor, CelestialCatalogue } from "./types";
-import { Length, Acceleration } from "quantia";
+import { Length, Acceleration } from "@spacexr/quantia";
 import { CelestialNodeType } from "./types";
 
 /**

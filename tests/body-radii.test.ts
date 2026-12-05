@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { Ellipsoid } from "@spacexr/geodesy";
-import { Length } from "quantia";
+import { Length } from "@spacexr/quantia";
 import { describe, expect, it } from "vitest";
 import { SolarSystemBodies } from "../src";
 

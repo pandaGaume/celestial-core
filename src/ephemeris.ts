@@ -1,4 +1,4 @@
-import { Length, Quantity, Scalar } from "quantia";
+import { Length, Quantity, Scalar } from "@spacexr/quantia";
 import { bodyFixedAxesFromOrientation, type IBodyFixedAxes } from "./body-frame";
 import type { IRotationOrientation, RotationModel } from "./rotation-model";
 import type { IVector3, IOrbitalElements, CelestialCatalogue, CelestialNodeType } from "./types";

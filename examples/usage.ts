@@ -1,5 +1,5 @@
 /** Unit-aware local use of the migrated astronomical core. */
-import { Length } from "quantia";
+import { Length } from "@spacexr/quantia";
 import {
     AtmosphereProfile,
     JulianDate,

@@ -1,4 +1,4 @@
-import { Length, Temperature } from "quantia";
+import { Length, Temperature } from "@spacexr/quantia";
 import { PhysicalConstants } from "./physical-constants";
 import type { ISpectralBand } from "./spectral-bands";
 

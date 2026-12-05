@@ -1,4 +1,4 @@
-import { Acceleration, Density, Length, MolarMass, Pressure, Temperature } from "quantia";
+import { Acceleration, Density, Length, MolarMass, Pressure, Temperature } from "@spacexr/quantia";
 import { frozenCopy as frozen } from "./frozen-copy";
 import { PhysicalConstants } from "./physical-constants";
 

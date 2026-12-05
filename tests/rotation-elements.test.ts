@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { Angle } from "quantia";
+import { Angle } from "@spacexr/quantia";
 import {
     JulianDate,
     RotationModel,

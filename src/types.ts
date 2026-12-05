@@ -1,5 +1,5 @@
 import type { Ellipsoid } from "@spacexr/geodesy";
-import type { Acceleration, Length, Unit } from "quantia";
+import type { Acceleration, Length, Unit } from "@spacexr/quantia";
 import type { IAtmosphereDescriptor } from "./atmosphere";
 import type { RotationModel } from "./rotation-model";
 import type { IStarDescriptor } from "./star";

@@ -1,4 +1,4 @@
-import { Scalar } from "quantia";
+import { Scalar } from "@spacexr/quantia";
 import { RotationModel, type IRotationOrientation } from "./rotation-model";
 import { JulianDate } from "./time";
 import type { IVector3 } from "./types";

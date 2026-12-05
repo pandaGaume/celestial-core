@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-import { Acceleration } from "quantia";
+import { Acceleration } from "@spacexr/quantia";
 import { describe, expect, it } from "vitest";
 import { SolarSystemBodies } from "../src";
 

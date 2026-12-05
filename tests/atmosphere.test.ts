@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { Acceleration, Density, Length, MolarMass, Pressure, Temperature } from "quantia";
+import { Acceleration, Density, Length, MolarMass, Pressure, Temperature } from "@spacexr/quantia";
 import {
     AirlessAtmosphere,
     AtmosphereProfile,

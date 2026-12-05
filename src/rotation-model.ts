@@ -1,5 +1,5 @@
-import { Angle, Timespan, AngularVelocity } from "quantia";
-import { Scalar } from "quantia";
+import { Angle, Timespan, AngularVelocity } from "@spacexr/quantia";
+import { Scalar } from "@spacexr/quantia";
 
 /**
  * Parameters describing the orientation and spin of a body's rotation axis,

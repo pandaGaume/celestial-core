@@ -1,4 +1,4 @@
-import { Timespan } from "quantia";
+import { Timespan } from "@spacexr/quantia";
 /** Supported input scale labels. This package performs no UTC/TDB conversion. */
 export type JulianTimeScale = "UTC" | "TDB";
 /** Julian day plus an explicit scale. UTC Date input is an approximation for dynamical models. */

@@ -1,4 +1,4 @@
-import { Length, Luminosity, Temperature } from "quantia";
+import { Length, Luminosity, Temperature } from "@spacexr/quantia";
 import { frozenCopy } from "./frozen-copy";
 import { PhysicalConstants } from "./physical-constants";
 import { MorganKeenanClass, type MorganKeenanName } from "./spectral-class";

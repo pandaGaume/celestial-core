@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { Length, Luminosity, Temperature } from "quantia";
+import { Length, Luminosity, Temperature } from "@spacexr/quantia";
 import {
     DefaultSpectralBandCount,
     MorganKeenanClass,

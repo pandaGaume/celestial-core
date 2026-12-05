@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { Angle, Temperature } from "quantia";
+import { Angle, Temperature } from "@spacexr/quantia";
 import { MorganKeenanClass, SpectralClass, StellarDisplayColor, CelestialTracker, EarthObserver } from "../src";
 describe("spectral classification and empirical display colours", () => {
     it.each(["G2V", "B0Ia+", "M5.5III", "F0IV", "A9II", "O0I", "K3"])("round-trips %s", (name) =>

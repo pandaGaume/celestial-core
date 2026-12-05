@@ -1,4 +1,4 @@
-import { Length, MolarMass, Pressure, Temperature } from "quantia";
+import { Length, MolarMass, Pressure, Temperature } from "@spacexr/quantia";
 import { createAtmosphereDescriptor, type IAtmosphereDescriptor, type IGasComponent } from "./atmosphere";
 
 /**
